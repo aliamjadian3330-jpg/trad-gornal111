@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>انگیزه و الهام | محفل انصاری</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --bg: #f5f7fb;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --soft-blue: #eff6ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+button, textarea, input {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1050px, 92%);
+    margin: auto;
+}
+
+/* Header */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--soft-blue);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.back-link {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Hero */
+
+.hero {
+    padding: 40px 0 25px;
+}
+
+.hero-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    padding: 35px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: var(--soft-blue);
+    color: var(--blue);
+    padding: 5px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Quote of day */
+
+.daily-quote {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px;
+    margin: 20px 0 40px;
+}
+
+.quote-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quote-label {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.quote-mark {
+    color: #bfdbfe;
+    font-size: 55px;
+    line-height: 1;
+}
+
+.quote-text {
+    font-size: clamp(19px, 3vw, 25px);
+    font-weight: 700;
+    line-height: 2;
+    margin: 15px 0;
+}
+
+.quote-author {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.quote-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.action-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.action-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.action-btn.primary {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.action-btn.primary:hover {
+    background: var(--blue-dark);
+}
+
+.action-btn.liked {
+    background: #fff1f2;
+    color: #e11d48;
+    border-color: #fecdd3;
+}
+
+/* Section headings */
+
+.section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Categories */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.category-btn {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+/* Quote cards */
+
+.quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.quote-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.quote-card p {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.quote-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.quote-category {
+    color: var(--blue);
+    font-size: 11px;
+    background: var(--soft-blue);
+    padding: 4px 9px;
+    border-radius: 7px;
+}
+
+.small-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.small-btn {
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    padding: 5px 9px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Stories */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.story-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.story-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--soft-blue);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.story-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.story-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+/* User quote form */
+
+.submit-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.submit-box h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.submit-box > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group textarea,
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    font-size: 13px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group textarea:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--blue);
+}
+
+.submit-btn {
+    border: none;
+    background: var(--blue);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: var(--blue-dark);
+}
+
+/* Favorites */
+
+.favorite-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.favorite-list {
+    display: grid;
+    gap: 12px;
+}
+
+.favorite-item {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    font-size: 13px;
+}
+
+.favorite-item:last-child {
+    border: none;
+    padding-bottom: 0;
+}
+
+.empty-state {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 50%;
+    transform: translate(50%, 20px);
+    opacity: 0;
+    background: #1e293b;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    transition: .3s;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(50%, 0);
+}
+
+@media(max-width: 650px) {
+    .hero-box {
+        padding: 23px;
+    }
+
+    .quote-grid,
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-quote {
+        padding: 22px;
+    }
+
+    .header-inner {
+        min-height: 65px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">م</span>
+            <span>محفل انصاری</span>
+        </a>
+
+        <a href="../index.html" class="back-link">
+            بازگشت به صفحه اصلی ←
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Hero -->
+
+    <section class="hero">
+        <div class="hero-box">
+            <span class="hero-label">انگیزه، امید و پیشرفت</span>
+            <h1>هر روز، یک قدم به رؤیاهایت نزدیک‌تر شو 🌱</h1>
+            <p>
+                مسیر معلمی با یادگیری، صبر و تلاش ساخته می‌شود.
+                گاهی یک جمله می‌تواند یادآوری کند که چرا این مسیر را انتخاب کرده‌ای.
+                اینجا برای روزهای پرانرژی و حتی روزهای سخت توست.
+            </p>
+        </div>
+    </section>
+
+    <!-- Daily Quote -->
+
+    <section class="daily-quote">
+
+        <div class="quote-top">
+            <span class="quote-label">✨ پیام انگیزشی امروز</span>
+            <span class="quote-mark">“</span>
+        </div>
+
+        <p class="quote-text" id="dailyQuote">
+            معلمی فقط انتقال دانسته‌ها نیست؛
+            روشن کردن چراغی است که می‌تواند سال‌ها در ذهن یک انسان بدرخشد.
+        </p>
+
+        <span class="quote-author" id="dailyAuthor">
+            از مجموعه جملات محفل انصاری
+        </span>
+
+        <div class="quote-actions">
+            <button class="action-btn primary" onclick="nextQuote()">
+                جمله بعدی ↻
+            </button>
+
+            <button class="action-btn" onclick="copyDailyQuote()">
+                📋 کپی جمله
+            </button>
+
+            <button class="action-btn" id="dailyLikeBtn" onclick="toggleDailyFavorite()">
+                ♡ پسندیدن
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Categories -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>جملات انگیزشی</h2>
+            <p>موضوعی را انتخاب کن که امروز به آن نیاز داری.</p>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" onclick="filterQuotes('همه', this)">همه</button>
+            <button class="category-btn" onclick="filterQuotes('معلمی', this)">معلمی</button>
+            <button class="category-btn" onclick="filterQuotes('تلاش', this)">تلاش و پشتکار</button>
+            <button class="category-btn" onclick="filterQuotes('یادگیری', this)">یادگیری</button>
+            <button class="category-btn" onclick="filterQuotes('امید', this)">امید و آینده</button>
+        </div>
+
+        <div class="quote-grid" id="quoteGrid"></div>
+
+    </section>
+
+    <!-- Stories -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>داستان‌های کوچک، الهام‌های بزرگ</h2>
+            <p>گاهی یک روایت کوتاه، نگاه ما را به مسیر زندگی تغییر می‌دهد.</p>
+        </div>
+
+        <div class="story-grid">
+
+            <article class="story-card">
+                <div class="story-icon">🌱</div>
+                <h3>بذر کوچک</h3>
+                <p>
+                    دانشجومعلمی هر روز در باغچه دانشگاه دانه‌ای می‌کاشت.
+                    دوستانش می‌گفتند رشد آن زمان زیادی می‌برد.
+                    او لبخند می‌زد و به آبیاری ادامه می‌داد.
+                    روزی که جوانه‌ها سر از خاک بیرون آوردند،
+                    همه فهمیدند که نتیجه بعضی تلاش‌ها دیرتر دیده می‌شود،
+                    اما هیچ قدم کوچکی بی‌ارزش نیست.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <div class="story-icon">📚</div>
+                <h3>کلاس اول</h3>
+                <p>
+                    معلم جوانی برای نخستین بار وارد کلاس شد.
+                    کمی نگران بود و نمی‌دانست چگونه درس را آغاز کند.
+                    وقتی یکی از دانش‌آموزان با شوق دستش را بالا برد،
+                    فهمید که لازم نیست از روز اول همه‌چیز کامل باشد.
+                    کافی است با علاقه شروع کند و هر روز بهتر شود.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <div class="story-icon">🕯️</div>
+                <h3>چراغی برای فردا</h3>
+                <p>
+                    دانشجویی فکر می‌کرد درس خواندنش تأثیر زیادی در آینده ندارد.
+                    روزی معلم دوران مدرسه‌اش را دید و فهمید هنوز
+                    یکی از حرف‌های ساده او را به یاد دارد.
+                    همان روز تصمیم گرفت معلمی باشد که کلماتش
+                    در ذهن دانش‌آموزان، چراغی برای فردا روشن کند.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <div class="story-icon">🧭</div>
+                <h3>مسیر خودت</h3>
+                <p>
+                    دو دانشجو هر روز خودشان را با هم مقایسه می‌کردند.
+                    یکی سریع‌تر پیش می‌رفت و دیگری آرام‌تر.
+                    تا اینکه فهمیدند هرکدام توانایی و مسیر متفاوتی دارند.
+                    از آن روز به جای مقایسه، تصمیم گرفتند
+                    روی بهتر شدن خودشان تمرکز کنند.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Submit Quote -->
+
+    <section class="section">
+
+        <div class="submit-box">
+
+            <h3>✨ جمله انگیزشی خودت را به اشتراک بگذار</h3>
+
+            <p>
+                اگر جمله‌ای داری که به تو انگیزه می‌دهد،
+                آن را ثبت کن تا در مجموعه شخصی این صفحه نمایش داده شود.
+            </p>
+
+            <form id="userQuoteForm">
+
+                <div class="form-group">
+                    <label>جمله انگیزشی</label>
+                    <textarea id="userQuoteText" required maxlength="400"
+                        placeholder="جمله انگیزشی خودت را اینجا بنویس..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>نام نویسنده یا ارسال‌کننده (اختیاری)</label>
+                    <input type="text" id="userQuoteAuthor" maxlength="60"
+                        placeholder="مثلاً یک دانشجومعلم">
+                </div>
+
+                <div class="form-group">
+                    <label>دسته‌بندی</label>
+                    <select id="userQuoteCategory">
+                        <option value="معلمی">معلمی</option>
+                        <option value="تلاش">تلاش و پشتکار</option>
+                        <option value="یادگیری">یادگیری</option>
+                        <option value="امید">امید و آینده</option>
+                    </select>
+                </div>
+
+                <button class="submit-btn" type="submit">
+                    ثبت جمله
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Favorites -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>❤️ جملات موردعلاقه من</h2>
+            <p>جملاتی که پسندیده‌ای اینجا نگهداری می‌شوند.</p>
+        </div>
+
+        <div class="favorite-box">
+            <div class="favorite-list" id="favoriteList">
+                <div class="empty-state">
+                    هنوز جمله‌ای را ذخیره نکرده‌ای.
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        محفل انصاری | همراه دانشجومعلمان
+        <br>
+        هر روز فرصتی تازه برای رشد و یادگیری است.
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* -------------------------
+   Quote collection
+------------------------- */
+
+const quotes = [
+    {
+        text: 'معلمی فقط انتقال دانسته‌ها نیست؛ روشن کردن چراغی است که می‌تواند سال‌ها در ذهن یک انسان بدرخشد.',
+        category: 'معلمی',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'برای ساختن آینده‌ای بزرگ، لازم نیست قدم‌های بزرگی برداری؛ کافی است قدم‌های کوچک را متوقف نکنی.',
+        category: 'تلاش',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'هر روز چیزی تازه یاد بگیر؛ زیرا ذهنی که یاد می‌گیرد، همیشه در حال رشد است.',
+        category: 'یادگیری',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'حتی طولانی‌ترین شب‌ها هم به صبح می‌رسند؛ امیدت را برای روزهای بهتر حفظ کن.',
+        category: 'امید',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'شاید دانش‌آموزی سال‌ها بعد نام درس تو را فراموش کند، اما مهربانی تو را هرگز فراموش نکند.',
+        category: 'معلمی',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'موفقیت یک اتفاق ناگهانی نیست؛ حاصل انتخاب‌های درست و تلاش‌های پیوسته است.',
+        category: 'تلاش',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'اشتباه کردن بخشی از یادگیری است؛ از اشتباه نترس، از یاد نگرفتن بترس.',
+        category: 'یادگیری',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'به خودت فرصت بده؛ هیچ درختی یک‌شبه به سایه‌ای بزرگ تبدیل نمی‌شود.',
+        category: 'امید',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'معلم خوب فقط پاسخ سؤال‌ها را نمی‌داند؛ او شوق پرسیدن سؤال‌های تازه را در دانش‌آموز زنده می‌کند.',
+        category: 'معلمی',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'هر صفحه‌ای که امروز می‌خوانی، آجری است برای بنای فردایی که می‌خواهی بسازی.',
+        category: 'تلاش',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'دانایی مقصد نیست؛ سفری است که هر روز می‌توانی از نو آغاز کنی.',
+        category: 'یادگیری',
+        author: 'از مجموعه جملات محفل انصاری'
+    },
+    {
+        text: 'اگر امروز خسته‌ای، استراحت کن؛ اما رؤیایت را کنار نگذار.',
+        category: 'امید',
+        author: 'از مجموعه جملات محفل انصاری'
+    }
+];
+
+
+/* -------------------------
+   User submitted quotes
+------------------------- */
+
+const USER_QUOTES_KEY = 'mahfelMotivationQuotesV1';
+const FAVORITES_KEY = 'mahfelMotivationFavoritesV1';
+
+function loadArray(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : [];
+    } catch {
+        return [];
+    }
+}
+
+let userQuotes = loadArray(USER_QUOTES_KEY);
+let favorites = loadArray(FAVORITES_KEY);
+
+let currentQuoteIndex = 0;
+let currentFilter = 'همه';
+
+function saveData() {
+    try {
+        localStorage.setItem(USER_QUOTES_KEY, JSON.stringify(userQuotes));
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        return true;
+    } catch {
+        showToast('ذخیره اطلاعات انجام نشد.');
+        return false;
+    }
+}
+
+
+/* -------------------------
+   Daily quote
+------------------------- */
+
+// انتخاب ثابت بر اساس تاریخ محلی؛ با تغییر روز، جمله عوض می‌شود.
+function getDailyIndex() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const day = Math.floor((now - start) / 86400000);
+
+    return day % quotes.length;
+}
+
+function showDailyQuote() {
+
+    const quote = quotes[currentQuoteIndex];
+
+    document.getElementById('dailyQuote').textContent = quote.text;
+    document.getElementById('dailyAuthor').textContent = quote.author;
+
+    updateDailyLikeButton();
+}
+
+function nextQuote() {
+
+    let nextIndex = currentQuoteIndex;
+
+    if (quotes.length > 1) {
+        while (nextIndex === currentQuoteIndex) {
+            nextIndex = Math.floor(Math.random() * quotes.length);
+        }
+    }
+
+    currentQuoteIndex = nextIndex;
+
+    showDailyQuote();
+}
+
+function updateDailyLikeButton() {
+
+    const button = document.getElementById('dailyLikeBtn');
+    const quote = quotes[currentQuoteIndex];
+
+    const liked = favorites.some(item =>
+        item.text === quote.text && item.author === quote.author
+    );
+
+    button.textContent = liked ? '♥ پسندیده شد' : '♡ پسندیدن';
+    button.classList.toggle('liked', liked);
+}
+
+function toggleDailyFavorite() {
+
+    const quote = quotes[currentQuoteIndex];
+
+    toggleFavorite(quote);
+    updateDailyLikeButton();
+}
+
+
+/* -------------------------
+   Copy quote
+------------------------- */
+
+async function copyText(text) {
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            const copied = document.execCommand('copy');
+            textarea.remove();
+
+            if (!copied) throw new Error('Copy failed');
+        }
+
+        showToast('جمله کپی شد.');
+    } catch {
+        showToast('امکان کپی خودکار وجود ندارد.');
+    }
+}
+
+function copyDailyQuote() {
+    copyText(quotes[currentQuoteIndex].text);
+}
+
+
+/* -------------------------
+   Favorites
+------------------------- */
+
+function toggleFavorite(quote) {
+
+    const index = favorites.findIndex(item =>
+        item.text === quote.text && item.author === quote.author
+    );
+
+    if (index >= 0) {
+        favorites.splice(index, 1);
+        showToast('از علاقه‌مندی‌ها حذف شد.');
+    } else {
+        favorites.push({
+            text: quote.text,
+            author: quote.author,
+            category: quote.category
+        });
+
+        showToast('به علاقه‌مندی‌ها اضافه شد.');
+    }
+
+    saveData();
+    renderFavorites();
+    renderQuotes();
+}
+
+function renderFavorites() {
+
+    const container = document.getElementById('favoriteList');
+
+    if (!favorites.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                هنوز جمله‌ای را ذخیره نکرده‌ای.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = favorites.map((item, index) => `
+        <div class="favorite-item">
+            <p>${escapeHTML(item.text)}</p>
+
+            <small style="color:#64748b">
+                ${escapeHTML(item.author || '')}
+            </small>
+
+            <div style="margin-top:8px">
+                <button class="small-btn"
+                    onclick="copyText(favorites[${index}].text)">
+                    📋 کپی
+                </button>
+
+                <button class="small-btn"
+                    onclick="removeFavorite(${index})">
+                    حذف از علاقه‌مندی‌ها
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function removeFavorite(index) {
+
+    favorites.splice(index, 1);
+
+    saveData();
+    renderFavorites();
+    renderQuotes();
+    updateDailyLikeButton();
+
+    showToast('جمله حذف شد.');
+}
+
+
+/* -------------------------
+   Quotes gallery
+------------------------- */
+
+function allQuotes() {
+    return [...quotes, ...userQuotes];
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+function renderQuotes() {
+
+    const container = document.getElementById('quoteGrid');
+
+    const filtered = allQuotes().filter(item =>
+        currentFilter === 'همه' || item.category === currentFilter
+    );
+
+    if (!filtered.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                در این دسته هنوز جمله‌ای ثبت نشده است.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => {
+
+        const liked = favorites.some(f =>
+            f.text === item.text && f.author === item.author
+        );
+
+        return `
+            <article class="quote-card">
+
+                <p>${escapeHTML(item.text)}</p>
+
+                <div class="quote-card-footer">
+
+                    <span class="quote-category">
+                        ${escapeHTML(item.category)}
+                    </span>
+
+                    <div class="small-actions">
+
+                        <button class="small-btn"
+                            onclick="copyText(${JSON.stringify(item.text).replace(/</g, '\\u003c')})">
+                            📋
+                        </button>
+
+                        <button class="small-btn"
+                            onclick='toggleFavorite(${JSON.stringify(item).replace(/</g, '\\u003c')})'>
+                            ${liked ? '♥' : '♡'}
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+    }).join('');
+}
+
+function filterQuotes(category, button) {
+
+    currentFilter = category;
+
+    document.querySelectorAll('.category-btn').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    renderQuotes();
+}
+
+
+/* -------------------------
+   User quote form
+------------------------- */
+
+document.getElementById('userQuoteForm').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const text = document.getElementById('userQuoteText').value.trim();
+    const author = document.getElementById('userQuoteAuthor').value.trim();
+    const category = document.getElementById('userQuoteCategory').value;
+
+    if (!text) {
+        showToast('لطفاً جمله خود را وارد کن.');
+        return;
+    }
+
+    userQuotes.unshift({
+        text,
+        author: author || 'یکی از اعضای محفل',
+        category,
+        createdAt: new Date().toISOString()
+    });
+
+    if (!saveData()) {
+        userQuotes.shift();
+        return;
+    }
+
+    this.reset();
+
+    currentFilter = 'همه';
+
+    document.querySelectorAll('.category-btn').forEach(button => {
+        button.classList.toggle(
+            'active',
+            button.textContent.trim() === 'همه'
+        );
+    });
+
+    renderQuotes();
+
+    showToast('جمله با موفقیت ثبت شد.');
+});
+
+
+/* -------------------------
+   Toast
+------------------------- */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
+}
+
+
+/* -------------------------
+   Start
+------------------------- */
+
+currentQuoteIndex = getDailyIndex();
+
+showDailyQuote();
+renderQuotes();
+renderFavorites();
+
+</script>
+
+</body>
+</html>

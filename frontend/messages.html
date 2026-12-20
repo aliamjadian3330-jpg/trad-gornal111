@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142d4e">
+
+    <title>پیام‌رسان | محفل انصاری</title>
+
+    <link rel="stylesheet" href="messages.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="dashboard.html" class="back-btn">← بازگشت به داشبورد</a>
+
+        <div class="brand">
+            <h1>محفل انصاری</h1>
+            <span>پیام‌رسان دانشجو معلمان</span>
+        </div>
+    </header>
+
+    <main class="messenger" id="messenger">
+
+        <!-- ستون فهرست دوستان و گفت‌وگوها -->
+        <aside class="contacts-panel" id="contactsPanel">
+
+            <div class="panel-heading">
+                <h2>گفت‌وگوهای من</h2>
+                <span id="conversationCount">۰</span>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="contactSearch"
+                    placeholder="جست‌وجو در گفت‌وگوهای قبلی..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div id="conversationList" class="conversation-list">
+                <div class="loading">
+                    در حال دریافت گفت‌وگوها...
+                </div>
+            </div>
+
+            <!-- دوستان -->
+            <div class="friends-section">
+
+                <h3>دوستان من</h3>
+
+                <div id="friendsList" class="friends-list">
+                    <p class="search-hint">
+                        در حال دریافت فهرست دوستان...
+                    </p>
+                </div>
+
+                <!-- درخواست‌های دوستی -->
+                <div class="friend-requests-section">
+
+                    <div class="requests-heading">
+                        <h3>درخواست‌های دوستی</h3>
+                        <span id="incomingRequestsCount">۰</span>
+                    </div>
+
+                    <div id="incomingRequestsList">
+                        <p class="search-hint">
+                            در حال بررسی درخواست‌ها...
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- جست‌وجوی کاربران -->
+                <div class="discover-section">
+
+                    <h3>یافتن دوستان جدید</h3>
+
+                    <p class="search-description">
+                        نام و نام خانوادگی دانشجوی موردنظرت را وارد کن.
+                    </p>
+
+                    <input
+                        type="search"
+                        id="userSearch"
+                        placeholder="مثلاً: علی رضایی"
+                        autocomplete="off"
+                    >
+
+                    <div id="userSearchResults">
+                        <p class="search-hint">
+                            جست‌وجوی دانشجویان در محفل انصاری
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- پنل چت -->
+        <section class="chat-panel" id="chatPanel">
+
+            <!-- صفحه شروع -->
+            <div id="chatEmpty" class="chat-empty">
+
+                <div class="empty-icon">✉</div>
+
+                <h2>به پیام‌رسان محفل انصاری خوش آمدی</h2>
+
+                <p>
+                    یکی از دوستانت را انتخاب کن و گفت‌وگو را آغاز کن.
+                </p>
+
+            </div>
+
+            <!-- گفت‌وگوی فعال -->
+            <div id="chatContent" class="chat-content" hidden>
+
+                <div class="chat-header">
+
+                    <button
+                        type="button"
+                        id="backToContacts"
+                        class="chat-back-btn"
+                    >
+                        ← بازگشت به فهرست
+                    </button>
+
+                    <div class="chat-user">
+
+                        <img
+                            id="chatAvatar"
+                            src=""
+                            alt="تصویر کاربر"
+                        >
+
+                        <div>
+                            <h3 id="chatName">نام کاربر</h3>
+                            <span>گفت‌وگوی خصوصی</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="messageList" class="message-list"></div>
+
+                <form id="messageForm" class="message-form">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="پیامت را بنویس..."
+                        maxlength="5000"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendMessageBtn">
+                        ارسال
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="messages.js"></script>
+
+</body>
+</html>

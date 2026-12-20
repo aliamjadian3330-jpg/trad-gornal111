@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+
+    <title>مطالب روزانه | محفل انصاری</title>
+    <meta name="description" content="مطالب آموزشی، معما، روان‌شناسی، انگیزشی و تجربه‌های معلمی در محفل انصاری.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="./daily.css">
+</head>
+
+<body>
+
+<!-- هدر -->
+<header class="header">
+    <div class="container header-content">
+
+        <a href="./index.html" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <span>محفل انصاری</span>
+        </a>
+
+        <nav class="navigation" id="desktopNavigation">
+            <a href="./index.html">صفحه اصلی</a>
+            <a href="./daily.html" class="active">مطالب روزانه</a>
+            <a href="#categories">دسته‌بندی‌ها</a>
+            <a href="#featured">مطالب ویژه</a>
+            <a href="#daily-puzzle">معمای روز</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="./login.html" class="login-btn">
+                <i class="fa-regular fa-user"></i>
+                ورود به حساب
+            </a>
+
+            <button class="menu-btn" id="menuBtn"
+                    type="button" aria-label="باز کردن منو"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" hidden>
+        <a href="./index.html">صفحه اصلی</a>
+        <a href="./daily.html">مطالب روزانه</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="#featured">مطالب ویژه</a>
+        <a href="#daily-puzzle">معمای روز</a>
+        <a href="./login.html">ورود به حساب</a>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- معرفی -->
+    <section class="hero">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <span class="hero-label">
+                    <i class="fa-solid fa-sparkles"></i>
+                    دنیای یادگیری و اندیشه
+                </span>
+
+                <h1>
+                    هر روز یک قدم
+                    <span>به سوی معلمی بهتر</span>
+                </h1>
+
+                <p>
+                    اینجا هر روز چیزی برای آموختن وجود دارد؛
+                    از نکته‌های آموزشی و روان‌شناسی تا معماهای جذاب
+                    و تجربه‌های ارزشمند معلمی.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#today-content" class="main-btn">
+                        مطالب امروز
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                    <a href="#categories" class="secondary-btn">
+                        دسته‌بندی مطالب
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>یادگیری</strong>
+                        <span>هر روز</span>
+                    </div>
+                    <div>
+                        <strong>اندیشه</strong>
+                        <span>هر لحظه</span>
+                    </div>
+                    <div>
+                        <strong>معلمی</strong>
+                        <span>یک مسیر رشد</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-main-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <span class="floating-icon floating-book">
+                    <i class="fa-solid fa-book-open"></i>
+                </span>
+
+                <span class="floating-icon floating-brain">
+                    <i class="fa-solid fa-brain"></i>
+                </span>
+
+                <span class="floating-icon floating-star">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- تاریخ و پیام روز -->
+    <section class="container daily-info">
+        <div class="date-box">
+            <span class="info-icon">
+                <i class="fa-regular fa-calendar-days"></i>
+            </span>
+            <div>
+                <small>امروز در محفل انصاری</small>
+                <strong id="todayDate">در حال بارگذاری...</strong>
+            </div>
+        </div>
+
+        <div class="daily-quote">
+            <i class="fa-solid fa-quote-right"></i>
+            <span>امروز را با یادگیری آغاز کن؛ فردا با دانایی بساز.</span>
+        </div>
+    </section>
+
+
+    <!-- دسته‌بندی‌ها -->
+    <section class="container categories-section" id="categories">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">مسیرهای یادگیری</span>
+                <h2>دسته‌بندی مطالب</h2>
+                <p>موضوع مورد علاقه‌ات را انتخاب کن.</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="#education" class="category-item">
+                <span class="category-icon education-color">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </span>
+                <strong>آموزش و تدریس</strong>
+                <small>نکته‌های معلمی</small>
+            </a>
+
+            <a href="#daily-puzzle" class="category-item">
+                <span class="category-icon puzzle-color">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                </span>
+                <strong>معما و سرگرمی</strong>
+                <small>تقویت ذهن</small>
+            </a>
+
+            <a href="#motivation" class="category-item">
+                <span class="category-icon motivation-color">
+                    <i class="fa-solid fa-heart"></i>
+                </span>
+                <strong>انگیزشی</strong>
+                <small>انرژی و امید</small>
+            </a>
+
+            <a href="#psychology" class="category-item">
+                <span class="category-icon psychology-color">
+                    <i class="fa-solid fa-brain"></i>
+                </span>
+                <strong>روان‌شناسی</strong>
+                <small>شناخت و رشد فردی</small>
+            </a>
+
+            <a href="#experience" class="category-item">
+                <span class="category-icon experience-color">
+                    <i class="fa-solid fa-user-tie"></i>
+                </span>
+                <strong>تجربه معلمی</strong>
+                <small>از تجربه تا مهارت</small>
+            </a>
+
+            <a href="#knowledge" class="category-item">
+                <span class="category-icon knowledge-color">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </span>
+                <strong>دانستنی‌ها</strong>
+                <small>مطالب جالب و کاربردی</small>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- مطالب امروز -->
+    <section class="container daily-section" id="today-content">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">ویژه امروز</span>
+                <h2>مطالب روزانه</h2>
+                <p>چند دقیقه برای یادگیری و بهتر شدن</p>
+            </div>
+
+            <span class="today-badge">
+                <i class="fa-solid fa-calendar-check"></i>
+                محتوای امروز
+            </span>
+        </div>
+    </section>
+
+        
+<div class="daily-grid" id="dailyContentList">
+    <div class="content-loading">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>در حال دریافت مطالب روزانه...</p>
+    </div>
+</div>
+
+    <!-- مطالب ویژه -->
+    <section class="featured-section" id="featured">
+        <div class="container featured-content">
+
+            <div>
+                <span class="section-label">پیشنهاد محفل</span>
+                <h2>معلمی فقط یک شغل نیست؛ یک رسالت است.</h2>
+                <p>
+                    برای ساختن آینده بهتر، از یادگیری امروز شروع کن.
+                    هر تجربه می‌تواند قدمی در مسیر تبدیل شدن به معلمی توانمند باشد.
+                </p>
+            </div>
+
+            <div class="featured-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- محتوای کامل -->
+    <section class="container more-content">
+
+        <article class="content-panel" id="educationModal" hidden>
+            <h3><i class="fa-solid fa-chalkboard-user"></i> راهکارهای کلاس جذاب</h3>
+            <ul>
+                <li>درس را با یک پرسش یا موقعیت جالب آغاز کنید.</li>
+                <li>دانش‌آموزان را در فرایند یادگیری مشارکت دهید.</li>
+                <li>از مثال‌های واقعی و قابل لمس استفاده کنید.</li>
+                <li>فعالیت‌های گروهی و بازی‌های آموزشی طراحی کنید.</li>
+                <li>به تفاوت‌های فردی دانش‌آموزان توجه داشته باشید.</li>
+            </ul>
+        </article>
+
+        <article class="content-panel" id="motivationModal" hidden>
+            <h3><i class="fa-solid fa-heart"></i> پیام امروز</h3>
+            <blockquote>
+                شاید امروز فقط یک درس را آموزش بدهی،
+                اما فردا همان درس می‌تواند چراغ راه زندگی یک دانش‌آموز باشد.
+            </blockquote>
+            <p>
+                برای معلمی بهتر، هر روز مطالعه کن، تجربه به دست بیاور
+                و از اشتباهاتت یاد بگیر.
+            </p>
+        </article>
+
+        <article class="content-panel" id="psychologyModal" hidden>
+            <h3><i class="fa-solid fa-brain"></i> گوش دادن فعال</h3>
+            <p>
+                هنگام گفت‌وگو، با دقت به صحبت طرف مقابل توجه کن،
+                میان حرف او نپر و برای فهم بهتر، پرسش‌های روشن‌کننده بپرس.
+                این مهارت در ارتباط معلم با دانش‌آموزان بسیار ارزشمند است.
+            </p>
+        </article>
+
+        <article class="content-panel" id="experienceModal" hidden>
+            <h3><i class="fa-solid fa-user-tie"></i> اولین روز حضور در کلاس</h3>
+            <ul>
+                <li>پیش از کلاس، محتوای درس را مرور کن.</li>
+                <li>با آرامش و اعتمادبه‌نفس وارد کلاس شو.</li>
+                <li>نام و ویژگی‌های دانش‌آموزان را به‌تدریج بشناس.</li>
+                <li>قوانین کلاس را روشن و محترمانه بیان کن.</li>
+            </ul>
+        </article>
+
+        <article class="content-panel" id="knowledgeModal" hidden>
+            <h3><i class="fa-solid fa-lightbulb"></i> یادگیری مادام‌العمر</h3>
+            <p>
+                معلم موفق کسی است که همواره روش‌های تدریس خود را
+                بررسی می‌کند، از تجربه‌های تازه می‌آموزد و برای
+                بهتر شدن برنامه دارد.
+            </p>
+        </article>
+
+    </section>
+
+
+    <!-- پایان -->
+    <section class="end-section">
+        <div class="container">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h2>یادگیری هیچ‌وقت متوقف نمی‌شود.</h2>
+            <p>محفل انصاری؛ همراه دانشجومعلمان در مسیر رشد و معلمی</p>
+            <a href="./index.html">بازگشت به صفحه اصلی</a>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- فوتر -->
+<footer class="footer">
+    <div class="container">
+        <p>© تمامی حقوق برای محفل انصاری محفوظ است.</p>
+        <span>محفل انصاری | همراه مسیر یادگیری و معلمی</span>
+    </div>
+</footer>
+
+
+<script src="./daily.js"></script>
+
+</body>
+</html>

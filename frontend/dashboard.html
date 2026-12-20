@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#526bea">
+    <meta name="description" content="محفل انصاری؛ همراه دانشجو معلمان در مسیر یادگیری و معلمی">
+
+    <title>محفل انصاری | داشبورد دانشجویان</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- منوی کناری -->
+    <aside class="sidebar" id="sidebar" aria-label="منوی اصلی">
+
+        <a href="dashboard.html" class="brand" aria-label="صفحه اصلی محفل انصاری">
+            <span class="brand-logo">م</span>
+            <span>محفل <b>انصاری</b></span>
+        </a>
+
+        <!-- پروفایل کاربر -->
+        <div class="sidebar-profile">
+            <div class="avatar" id="sidebarAvatar" aria-label="تصویر پروفایل">م</div>
+
+            <div class="profile-info">
+                <strong id="sidebarName">دانشجوی محفل</strong>
+                <span>عضو محفل انصاری</span>
+            </div>
+
+            <a href="profile.html" class="edit-profile" aria-label="ویرایش پروفایل" title="پروفایل من">✎</a>
+        </div>
+
+        <div class="menu-title">منوی اصلی</div>
+
+        <nav class="sidebar-menu" aria-label="منوی اصلی">
+
+            <a class="menu-item active" href="dashboard.html" aria-current="page">
+                <span class="menu-icon">⌂</span>
+                <span>خانه</span>
+            </a>
+
+            <a class="menu-item" href="#feedList">
+                <span class="menu-icon">⌕</span>
+                <span>کشف مطالب</span>
+            </a>
+
+            <a class="menu-item" href="messages.html" title="این بخش در آینده فعال می‌شود">
+                <span class="menu-icon">✉</span>
+                <span>پیام‌ها</span>
+                <span class="menu-badge">به‌زودی</span>
+            </a>
+
+            <a class="menu-item" href="profile.html">
+                <span class="menu-icon">♙</span>
+                <span>پروفایل من</span>
+            </a>
+
+            <a class="menu-item" href="#stories">
+                <span class="menu-icon">◉</span>
+                <span>استوری‌ها</span>
+            </a>
+
+            <a class="menu-item" href="#notifications">
+                <span class="menu-icon">♧</span>
+                <span>اعلان‌ها</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-title tools-title">ابزارهای دانشجویی</div>
+
+        <nav class="sidebar-menu" aria-label="ابزارهای دانشجویی">
+
+            <a class="menu-item" href="daily.html">
+                <span class="menu-icon">✦</span>
+                <span>مطالب روزانه</span>
+            </a>
+
+            <a class="menu-item" href="planner.html">
+                <span class="menu-icon">▦</span>
+                <span>برنامه‌ریزی</span>
+            </a>
+
+            <a class="menu-item" href="cafeteria.html">
+                <span class="menu-icon">♨</span>
+                <span>سلف‌یار</span>
+            </a>
+
+            <a class="menu-item" href="services.html">
+                <span class="menu-icon">◇</span>
+                <span>خدمات دانشجویی</span>
+            </a>
+
+            <a class="menu-item" href="motivation.html">
+                <span class="menu-icon">♡</span>
+                <span>انگیزشی</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#settings" id="settingsBtn">⚙ تنظیمات</a>
+
+            <button type="button" id="logoutBtn">
+                ↪ خروج از حساب
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- لایه تاریک پشت منوی موبایل؛ خارج از sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+
+    <!-- محتوای اصلی -->
+    <main class="main-content">
+
+<!-- هدر موبایل -->
+<header class="mobile-header">
+
+    <button
+        type="button"
+        id="menuToggle"
+        class="header-action"
+        aria-label="باز کردن منو"
+        aria-expanded="false"
+        aria-controls="sidebar"
+    >
+        ☰
+    </button>
+
+    <a href="dashboard.html" class="brand">
+        <img
+            src="./لوگوی خوشنویسی محفل انصاری.png"
+            alt="لوگوی محفل انصاری"
+            class="site-logo"
+        >
+    </a>
+
+</header>
+
+
+        <!-- خوش‌آمدگویی -->
+        <section class="welcome">
+            <div>
+            </div>
+        </section>
+
+
+        <!-- استوری‌ها -->
+        <section class="stories-box" id="stories">
+
+            <div class="section-header">
+                <div>
+                    <h2>استوری‌های محفل</h2>
+                    <p>از لحظه‌ها و تجربه‌های دوستانت باخبر شو</p>
+                </div>
+
+                <span class="section-more">لحظه‌های دانشجویی</span>
+            </div>
+
+            <div class="stories-list" id="storiesList">
+
+                <!-- استوری خود کاربر -->
+                <button type="button" class="story-item" id="createStoryBtn">
+                    <div class="story-circle own-story">
+                        <span id="storyOwnAvatar">م</span>
+                        <b>+</b>
+                    </div>
+                    <small>استوری من</small>
+                </button>
+
+                <!-- استوری‌های کاربران از طریق API اینجا نمایش داده می‌شوند -->
+
+            </div>
+
+        </section>
+
+
+        <div class="page-grid">
+
+            <!-- فید پست‌ها -->
+            <section class="feed">
+
+                <!-- ایجاد پست -->
+                <section class="create-box" id="createBox">
+
+                    <div class="create-top">
+
+                        <div class="avatar" id="composerAvatar">م</div>
+
+                        <textarea
+                            id="postText"
+                            maxlength="2000"
+                            placeholder="رفیق، چه چیزی دوست داری با بچه‌های محفل به اشتراک بذاری؟"
+                            aria-label="متن پست"
+                        ></textarea>
+
+                    </div>
+
+                    <div class="post-preview" id="postPreview" hidden>
+                        <img id="postPreviewImage" alt="پیش‌نمایش تصویر پست">
+                        <video id="postPreviewVideo" controls playsinline hidden></video>
+
+                        <button
+                            type="button"
+                            id="removePostImage"
+                            aria-label="حذف تصویر"
+                        >
+                            ×
+                        </button>
+                    </div>
+
+                    <div class="create-bottom">
+
+                        <label for="postImage" class="upload-button">
+                            ▧ افزودن عکس
+                        </label>
+
+                        <input
+                            type="file"
+                            id="postImage"
+                            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                            hidden
+                        >
+
+                        <span>تجربه‌هایت را با دوستانت به اشتراک بگذار 💙</span>
+
+                        <button type="button" class="primary-btn" id="publishPost">
+                            انتشار پست
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- عنوان فید -->
+                <div class="feed-heading">
+                    <h2>جدیدترین پست‌ها</h2>
+                    <span>مطالب دوستان محفل</span>
+                </div>
+
+
+                <!-- پست‌های واقعی کاربران از طریق API اینجا قرار می‌گیرند -->
+                <div id="feedList" aria-live="polite">
+
+                    <div class="empty-feed" id="emptyFeed">
+                        <span>✦</span>
+                        <h3>هنوز پستی منتشر نشده است</h3>
+                        <p>اولین پست محفل را تو منتشر کن.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ستون کناری -->
+            <aside class="extra-content">
+
+                <!-- دانشجویان پیشنهادی -->
+                <section class="extra-card">
+
+                    <div class="extra-heading">
+                        <h3>دانشجویان پیشنهادی</h3>
+                        <a href="#feedList">مشاهده پست‌ها</a>
+                    </div>
+
+                    <div id="suggestedUsers">
+
+                        <!-- کاربران پیشنهادی از طریق API نمایش داده می‌شوند -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- معرفی محفل -->
+                <section class="extra-card community-card">
+
+                    <span>✦</span>
+
+                    <h3>محفل انصاری</h3>
+
+                    <p>
+                        همراه دانشجو معلمان در مسیر یادگیری و معلمی.
+                        فضایی برای رشد، رفاقت، انتقال تجربه و ساختن آینده.
+                    </p>
+
+                    <a href="index.html">
+                        آشنایی با محفل ←
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+
+        <!-- صندوق اعلان‌ها -->
+<section class="notifications-section" id="notifications">
+    <div class="section-header">
+        <div>
+            <h2>اعلان‌های محفل انصاری</h2>
+            <p>اطلاعیه‌ها و پیام‌های مهم مدیریت</p>
+        </div>
+
+        <button type="button" id="markAllNotificationsRead">
+            خواندن همه
+        </button>
+    </div>
+
+    <div id="notificationsList" class="notifications-list">
+        <p class="notifications-loading">در حال دریافت اعلان‌ها...</p>
+    </div>
+</section>
+
+
+
+
+      </main>
+
+</div>
+
+
+<!-- منوی حرفه‌ای موبایل -->
+<nav class="bottom-box" aria-label="منوی اصلی موبایل">
+
+    <a href="dashboard.html" class="bottom-item active" aria-current="page">
+        <span class="bottom-icon">⌂</span>
+        <small>خانه</small>
+    </a>
+
+    <a href="#feedList" class="bottom-item">
+        <span class="bottom-icon">⌕</span>
+        <small>کشف</small>
+    </a>
+
+    <button type="button" class="bottom-item create-item" id="bottomCreate">
+        <span class="bottom-create-icon">＋</span>
+        <small>انتشار</small>
+    </button>
+
+<a href="messages.html" class="bottom-item" id="messagesNavItem">
+    <span class="bottom-icon message-icon">
+        ✉
+        <span id="unreadMessagesBadge" class="notification-badge" hidden>0</span>
+    </span>
+    <small>پیام‌ها</small>
+</a>
+    <a href="profile.html" class="bottom-item">
+        <span class="bottom-icon">♙</span>
+        <small>پروفایل</small>
+    </a>
+
+</nav>
+
+
+<!-- نمایش استوری -->
+<div
+    class="story-modal"
+    id="storyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="نمایش استوری"
+    hidden
+>
+
+    <button type="button" class="story-close" id="closeStory" aria-label="بستن استوری">
+        ×
+    </button>
+
+    <button type="button" class="story-prev" id="prevStory" aria-label="استوری قبلی">
+        ‹
+    </button>
+
+    <div class="story-view">
+
+        <div class="story-bars" id="storyBars"></div>
+
+
+
+        <div class="story-user">
+    <img id="viewerAvatar" alt="تصویر صاحب استوری">
+
+    <div>
+        <strong id="viewerName"></strong>
+        <small>استوری</small>
+    </div>
+
+
+
+    <button
+    id="deleteStoryBtn"
+    type="button"
+    class="story-delete-btn"
+    aria-label="حذف استوری"
+    title="حذف استوری"
+    hidden
+>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+    </svg>
+</button>
+
+
+</div>
+
+
+        <div class="story-body">
+            <p id="viewerText"></p>
+            <img id="viewerImage" alt="تصویر استوری" hidden>
+
+               <video
+               id="viewerVideo"
+               controls
+               playsinline
+               hidden
+>             </video>
+        </div>
+
+
+
+          <div id="storyViewStats" class="story-view-stats" hidden>
+              <button type="button" id="showStoryViewers">
+                <span id="storyViewsCount">۰</span>
+              نفر بازدیدکننده
+             </button>
+           </div>
+
+            <div id="storyViewersList" hidden></div>
+
+
+
+        <div class="story-reply">
+
+            <input
+                type="text"
+                id="storyReply"
+                maxlength="500"
+                placeholder="پاسخ به استوری..."
+                aria-label="متن پاسخ استوری"
+            >
+
+            <button type="button" id="sendStoryReply">
+                ارسال
+            </button>
+
+        </div>
+
+    </div>
+
+    <button type="button" class="story-next" id="nextStory" aria-label="استوری بعدی">
+        ›
+    </button>
+
+</div>
+
+
+<!-- ساخت استوری -->
+<div
+    class="story-modal create-story-modal"
+    id="createStoryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="createStoryTitle"
+    hidden
+>
+
+    <div class="create-story-dialog">
+
+        <button type="button" class="story-close" id="closeCreateStory" aria-label="بستن">
+            ×
+        </button>
+
+        <h2 id="createStoryTitle">ساخت استوری جدید</h2>
+
+        <textarea
+            id="newStoryText"
+            maxlength="1000"
+            placeholder="رفیق، چه چیزی می‌خوای با محفل به اشتراک بذاری؟"
+            aria-label="متن استوری"
+        ></textarea>
+
+        <label for="storyImage">
+            ＋ انتخاب تصویر
+        </label>
+
+        <input
+            type="file"
+            id="storyImage"
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+            hidden
+        >
+
+        <img id="storyPreview" alt="پیش‌نمایش استوری" hidden>
+        <video id="storyPreviewVideo" controls playsinline hidden></video>
+
+        <button type="button" class="primary-btn" id="publishStory">
+            انتشار استوری
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل من | محفل انصاری</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="dashboard.html" class="back-link">← بازگشت به داشبورد</a>
+        <h1>پروفایل من</h1>
+    </header>
+
+            <main class="profile-container">
+
+              <section class="profile-card">
+               <div class="avatar" id="profileAvatar">
+             <span id="avatarInitial">م</span>
+              <img id="profileAvatarImage" alt="عکس پروفایل">
+             </div>
+
+            <div class="avatar-upload">  
+                <input
+                  type="file"
+                id="avatarInput"
+                   accept="image/jpeg,image/png,image/webp"
+                    hidden
+    >
+
+                     <button type="button" id="changeAvatarBtn" class="primary-btn">
+                     انتخاب عکس پروفایل
+                 </button>
+
+                       <p class="avatar-hint">
+                        فرمت‌های JPG، PNG و WEBP؛ حداکثر حجم ۲ مگابایت
+                      </p>
+              </div>
+            <h2 id="profileName">در حال دریافت اطلاعات...</h2>
+            <p class="role">دانشجوی محفل انصاری</p>
+        </section>
+
+        <section class="info-card">
+            <h3>اطلاعات شخصی و تحصیلی</h3>
+
+            <div class="info-row">
+                <span>نام و نام خانوادگی</span>
+                <strong id="fullName">---</strong>
+            </div>
+
+            <div class="info-row">
+                <span>شماره تلفن</span>
+                <strong id="phone">---</strong>
+            </div>
+
+            <div class="info-row">
+                <span>دانشگاه</span>
+                <strong id="university">---</strong>
+            </div>
+
+            <div class="info-row">
+                <span>پردیس</span>
+                <strong id="campus">---</strong>
+            </div>
+
+            <div class="info-row">
+                <span>رشته تحصیلی</span>
+                <strong id="major">---</strong>
+            </div>
+
+            <div class="info-row">
+                <span>سال ورود</span>
+                <strong id="entranceYear">---</strong>
+            </div>
+
+            <button type="button" id="editProfileBtn" class="primary-btn">
+                ویرایش اطلاعات
+            </button>
+        </section>
+
+        <section class="info-card edit-card" id="editProfileSection" hidden>
+            <h3>ویرایش اطلاعات پروفایل</h3>
+
+            <form id="editProfileForm">
+
+                <label for="editFullName">نام و نام خانوادگی</label>
+                <input type="text" id="editFullName" maxlength="150" required>
+
+                <label for="editUniversity">دانشگاه</label>
+                <input type="text" id="editUniversity" maxlength="150">
+
+                <label for="editCampus">پردیس</label>
+                <input type="text" id="editCampus" maxlength="150">
+
+                <label for="editMajor">رشته تحصیلی</label>
+                <input type="text" id="editMajor" maxlength="150">
+
+                <label for="editEntranceYear">سال ورود</label>
+                <input type="number" id="editEntranceYear"
+                       min="1300" max="1500" placeholder="مثلاً 1404">
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn" id="saveProfileBtn">
+                        ذخیره تغییرات
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" class="cancel-btn">
+                        انصراف
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <p id="profileMessage" class="message"></p>
+
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>

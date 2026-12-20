@@ -1,0 +1,359 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #2457a6;
+  --primary-hover: #194784;
+  --navy: #172b4d;
+  --text: #263449;
+  --muted: #8290a3;
+  --border: #e6eaf0;
+  --background: #f7f8fa;
+  --white: #ffffff;
+  --success: #16834a;
+  --danger: #dc3545;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  padding: 35px 18px;
+}
+
+/* ساختار اصلی */
+
+.auth-container {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* بازگشت */
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  transition: .2s ease;
+}
+
+.back-home:hover {
+  color: var(--primary);
+}
+
+/* کارت */
+
+.auth-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 38px 34px;
+  box-shadow: 0 8px 30px rgba(20, 35, 60, .045);
+}
+
+/* لوگو */
+
+.auth-logo {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  background: #edf3fb;
+  color: var(--primary);
+  border-radius: 17px;
+  font-size: 27px;
+  transition: .25s ease;
+}
+
+.auth-logo:hover {
+  background: #e3ecf8;
+  transform: translateY(-2px);
+}
+
+/* عنوان */
+
+.auth-card h1 {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+/* فیلدها */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #34445a;
+  margin-bottom: 9px;
+}
+
+.input-wrapper {
+  height: 52px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #e1e6ed;
+  border-radius: 10px;
+  transition: .2s ease;
+}
+
+.input-wrapper:hover {
+  border-color: #bdc9d8;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(36, 87, 166, .08);
+}
+
+.input-wrapper > i {
+  color: #91a0b2;
+  font-size: 15px;
+  width: 18px;
+  text-align: center;
+  transition: .2s;
+}
+
+.input-wrapper:focus-within > i {
+  color: var(--primary);
+}
+
+.input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.input-wrapper input::placeholder {
+  color: #a6b0bd;
+}
+
+/* نمایش رمز */
+
+.toggle-password {
+  border: none;
+  background: transparent;
+  color: #8997a8;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 6px;
+  transition: .2s;
+}
+
+.toggle-password:hover {
+  color: var(--primary);
+}
+
+/* گزینه های فرم */
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 23px;
+  font-size: 12px;
+}
+
+.remember-option,
+.terms-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1.9;
+}
+
+.remember-option input,
+.terms-option input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* دکمه */
+
+.auth-button {
+  width: 100%;
+  min-height: 51px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.auth-button:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 5px 13px rgba(36, 87, 166, .16);
+}
+
+.auth-button:active {
+  transform: scale(.99);
+}
+
+.auth-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* پیام ها */
+
+.auth-message {
+  display: none;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.auth-message.error {
+  display: block;
+  color: var(--danger);
+  background: #fff5f5;
+  border: 1px solid #f5d5d8;
+}
+
+.auth-message.success {
+  display: block;
+  color: var(--success);
+  background: #f1faf4;
+  border: 1px solid #d1ead9;
+}
+
+/* پایین کارت */
+
+.auth-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 25px;
+  line-height: 2;
+}
+
+.auth-footer a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: 4px;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ثبت نام */
+
+.register-card {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.register-card .auth-subtitle {
+  margin-bottom: 25px;
+}
+
+.terms-option {
+  font-size: 12px;
+  margin: 5px 0 20px;
+}
+
+/* موبایل */
+
+@media (max-width: 520px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+    border-radius: 15px;
+  }
+
+  .auth-card h1 {
+    font-size: 23px;
+  }
+
+  .auth-logo {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+
+  .input-wrapper {
+    height: 49px;
+  }
+
+  .form-options {
+    font-size: 11px;
+  }
+}

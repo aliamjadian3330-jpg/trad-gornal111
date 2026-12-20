@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل ناظر | محفل انصاری</title>
+    <link rel="stylesheet" href="moderator.css">
+</head>
+<body>
+
+    <div class="moderator-layout">
+
+        <aside class="moderator-sidebar" id="moderatorSidebar">
+            <div class="moderator-brand">
+                <div class="brand-icon">م</div>
+                <div>
+                    <h2>محفل انصاری</h2>
+                    <span>پنل نظارت</span>
+                </div>
+            </div>
+
+            <div class="moderator-profile">
+                <div class="profile-avatar">ن</div>
+                <div>
+                    <strong id="moderatorName">ناظر سایت</strong>
+                    <span>ناظر محفل</span>
+                </div>
+            </div>
+
+            <nav class="moderator-nav">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <span>▦</span> نمای کلی
+                </a>
+                <a href="#reports" class="nav-item" data-section="reports">
+                    <span>⚑</span> گزارش‌های کاربران
+                </a>
+                <a href="#content" class="nav-item" data-section="content">
+                    <span>▤</span> بررسی محتوا
+                </a>
+                <a href="#history" class="nav-item" data-section="history">
+                    <span>◷</span> سوابق فعالیت
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="dashboard.html" class="back-link">بازگشت به سایت</a>
+                <button type="button" id="moderatorLogout" class="logout-button">
+                    خروج از حساب
+                </button>
+            </div>
+        </aside>
+
+        <main class="moderator-main">
+
+            <header class="moderator-header">
+                <button type="button" id="moderatorMenuToggle" class="menu-toggle">
+                    ☰
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">نمای کلی</h1>
+                    <p>مرکز نظارت و رسیدگی به گزارش‌های محفل انصاری</p>
+                </div>
+
+                <span id="moderatorDate"></span>
+            </header>
+
+            <section class="moderator-section active" id="section-overview">
+                <div class="welcome-panel">
+                    <div>
+                        <h2>به پنل نظارت خوش آمدید</h2>
+                        <p>
+                            از این بخش می‌توانید گزارش‌ها و محتوای نیازمند بررسی
+                            را پیگیری کنید.
+                        </p>
+                    </div>
+                    <div class="welcome-icon">🛡️</div>
+                </div>
+
+                <div class="moderator-stats">
+                    <article class="stat-card">
+                        <span>گزارش‌های جدید</span>
+                        <strong id="newReports">۰</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>گزارش‌های بررسی‌شده</span>
+                        <strong id="reviewedReports">۰</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>محتوای در انتظار بررسی</span>
+                        <strong id="pendingContents">۰</strong>
+                    </article>
+                </div>
+
+                <div class="moderator-panel">
+                    <h3>وظایف ناظر</h3>
+                    <ul>
+                        <li>بررسی گزارش‌های ثبت‌شده توسط کاربران</li>
+                        <li>بررسی محتوای گزارش‌شده و تشخیص تخلف</li>
+                        <li>ثبت نتیجه بررسی و ارسال موارد مهم به مدیر</li>
+                        <li>رعایت احترام و حفظ حریم خصوصی کاربران</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="moderator-section" id="section-reports">
+                <div class="moderator-panel">
+                    <h3>گزارش‌های کاربران</h3>
+                    <p>
+                        گزارش‌های ارسالی کاربران در این قسمت نمایش داده خواهند شد.
+                    </p>
+                    <div id="moderatorReportsList" class="empty-state">
+                        هنوز گزارشی برای نمایش وجود ندارد.
+                    </div>
+                </div>
+            </section>
+
+            <section class="moderator-section" id="section-content">
+                <div class="moderator-panel">
+                    <h3>بررسی محتوا</h3>
+                    <p>
+                        محتوای نیازمند بررسی در این قسمت نمایش داده خواهد شد.
+                    </p>
+                    <div id="moderatorContentList" class="empty-state">
+                        هنوز محتوایی برای بررسی ثبت نشده است.
+                    </div>
+                </div>
+            </section>
+
+            <section class="moderator-section" id="section-history">
+                <div class="moderator-panel">
+                    <h3>سوابق فعالیت</h3>
+                    <p>
+                        سوابق رسیدگی و اقدامات ناظر در این قسمت نمایش داده خواهد شد.
+                    </p>
+                    <div id="moderatorHistoryList" class="empty-state">
+                        هنوز سابقه‌ای ثبت نشده است.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="moderator.js"></script>
+</body>
+</html>

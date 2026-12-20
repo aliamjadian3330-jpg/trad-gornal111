@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142d4e">
+
+    <title>مدیریت محفل انصاری</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- منوی کناری -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="admin-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>محفل انصاری</h2>
+                <span>پنل مدیریت</span>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <strong id="adminName">مدیر سایت</strong>
+                <span>مدیر اصلی</span>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+
+            <p class="nav-title">مدیریت اصلی</p>
+
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>نمای کلی</span>
+            </a>
+
+            <a href="#users" class="nav-item" data-section="users">
+                <i class="fa-solid fa-users"></i>
+                <span>مدیریت کاربران</span>
+            </a>
+
+            <a href="#contents" class="nav-item" data-section="contents">
+                <i class="fa-solid fa-book-open"></i>
+                <span>مدیریت محتوا</span>
+            </a>
+
+
+            <a href="#notifications" class="nav-item" data-section="notifications">
+    <span class="nav-icon">🔔</span>
+    <span>اعلان‌ها</span>
+</a>
+            <a href="#cafeteria" class="nav-item" data-section="cafeteria">
+                <i class="fa-solid fa-utensils"></i>
+                <span>سلف‌یار</span>
+            </a>
+
+            <a href="#reports" class="nav-item" data-section="reports">
+                <i class="fa-solid fa-flag"></i>
+                <span>گزارش‌ها</span>
+            </a>
+
+            <p class="nav-title">سایر بخش‌ها</p>
+
+            <a href="#settings" class="nav-item" data-section="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>تنظیمات</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="dashboard.html" class="back-site">
+                <i class="fa-solid fa-arrow-right"></i>
+                بازگشت به سایت
+            </a>
+
+            <button type="button" id="adminLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                خروج از حساب
+            </button>
+        </div>
+
+    </aside>
+
+    <div class="admin-overlay" id="adminOverlay"></div>
+
+    <!-- محتوای اصلی -->
+    <main class="admin-main">
+
+        <header class="admin-header">
+
+            <div class="header-right">
+                <button class="menu-toggle" id="adminMenuToggle"
+                        type="button" aria-label="باز کردن منو">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">نمای کلی</h1>
+                    <p>به پنل مدیریت محفل انصاری خوش آمدید.</p>
+                </div>
+            </div>
+
+            <div class="header-left">
+                <span class="admin-date" id="adminDate"></span>
+
+                <div class="header-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- بخش نمای کلی -->
+        <section class="admin-section active" id="section-overview">
+
+            <div class="welcome-box">
+                <div>
+                    <span>پنل مدیریت محفل انصاری</span>
+                    <h2>سلام، مدیر عزیز!</h2>
+                    <p>از این قسمت می‌توانی وضعیت کلی سایت را مدیریت کنی.</p>
+                </div>
+
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <span>کل کاربران</span>
+                        <strong id="totalUsers">---</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <span>کاربران فعال</span>
+                        <strong id="activeUsers">---</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <span>مطالب منتشرشده</span>
+                        <strong id="publishedContents">---</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                    </div>
+                    <div>
+                        <span>کل مطالب</span>
+                        <strong id="totalContents">---</strong>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="admin-panel">
+                    <div class="panel-heading">
+                        <h3>دسترسی سریع</h3>
+                        <span>مدیریت بخش‌های مهم</span>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button type="button" data-go="users">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>کاربران</span>
+                        </button>
+
+                        <button type="button" data-go="contents">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>افزودن محتوا</span>
+                        </button>
+
+                        <button type="button" data-go="cafeteria">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>نظرسنجی غذا</span>
+                        </button>
+
+                        <button type="button" data-go="settings">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>تنظیمات</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="panel-heading">
+                        <h3>وضعیت سیستم</h3>
+                        <span>وضعیت اتصال سرویس‌ها</span>
+                    </div>
+
+                    <div class="system-status">
+                        <div>
+                            <span class="status-dot"></span>
+                            <span>سرور برنامه</span>
+                            <strong id="serverStatus">در حال بررسی</strong>
+                        </div>
+
+                        <div>
+                            <span class="status-dot"></span>
+                            <span>دیتابیس</span>
+                            <strong id="databaseStatus">در انتظار بررسی</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- مدیریت کاربران -->
+<section class="admin-section" id="section-users">
+    <div class="admin-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>مدیریت کاربران</h3>
+                <span>مشاهده، جست‌وجو و مدیریت اعضای محفل انصاری</span>
+            </div>
+            <button type="button" class="btn-primary" id="refreshUsers">
+                <i class="fa-solid fa-rotate"></i>
+                بروزرسانی
+            </button>
+        </div>
+
+        <div class="users-toolbar">
+            <input
+                type="search"
+                id="userSearch"
+                placeholder="جست‌وجو بر اساس نام یا شماره همراه..."
+            >
+
+            <select id="userRoleFilter">
+                <option value="all">همه نقش‌ها</option>
+                <option value="student">دانشجو</option>
+                <option value="moderator">ناظر</option>
+                <option value="admin">مدیر</option>
+                <option value="super_admin">مدیر ارشد</option>
+            </select>
+
+            <select id="userStatusFilter">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="active">فعال</option>
+                <option value="inactive">غیرفعال</option>
+            </select>
+        </div>
+
+        <p id="usersMessage"></p>
+
+        <div class="users-table-wrapper">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>نام و نام خانوادگی</th>
+                        <th>شماره همراه</th>
+                        <th>دانشگاه</th>
+                        <th>رشته</th>
+                        <th>نقش</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="7">در حال دریافت کاربران...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="usersEmptyState" hidden>
+            کاربری با این مشخصات پیدا نشد.
+        </div>
+    </div>
+</section>
+
+        <!-- مدیریت محتوا -->
+        <section class="admin-section" id="section-contents">
+            <div class="admin-panel">
+                <div class="panel-heading">
+                    <h3>مدیریت محتوا</h3>
+                    <span>مدیریت مطالب روزانه محفل</span>
+                </div>
+
+                <div class="section-placeholder">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>مدیریت مطالب روزانه</h3>
+                    <p>افزودن، ویرایش، انتشار و حذف محتوا در این قسمت قرار می‌گیرد.</p>
+                </div>
+            </div>
+        </section>
+
+
+<!-- مدیریت اعلان‌ها -->
+<section class="admin-section" id="section-notifications">
+
+
+<!-- تاریخچه اعلان‌های ارسال‌شده -->
+<div class="notification-history">
+
+    <div class="history-header">
+        <div>
+            <h2>تاریخچه اطلاعیه‌ها</h2>
+            <p>فهرست اطلاعیه‌های ارسال‌شده توسط مدیریت</p>
+        </div>
+
+        <button type="button" id="refreshNotificationHistory">
+            بروزرسانی
+        </button>
+    </div>
+
+    <div id="adminNotificationsList">
+        <p class="history-loading">در حال دریافت تاریخچه...</p>
+    </div>
+
+</div>
+
+
+    <div class="section-heading">
+        <h2>ارسال اطلاعیه</h2>
+        <p>ارسال پیام و اطلاعیه برای دانشجویان محفل انصاری</p>
+    </div>
+
+    <div class="admin-card notification-form-card">
+
+        <form id="adminNotificationForm">
+
+            <div class="form-group">
+                <label for="notificationTitle">عنوان اطلاعیه</label>
+                <input
+                    type="text"
+                    id="notificationTitle"
+                    maxlength="200"
+                    placeholder="مثلاً اطلاعیه مهم آموزشی"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="notificationMessage">متن اطلاعیه</label>
+                <textarea
+                    id="notificationMessage"
+                    rows="6"
+                    placeholder="متن اطلاعیه را بنویسید..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="notificationType">نوع اطلاعیه</label>
+                <select id="notificationType">
+                    <option value="general">اطلاعیه عمومی</option>
+                    <option value="important">اطلاعیه مهم</option>
+                    <option value="educational">آموزشی</option>
+                    <option value="event">برنامه و رویداد</option>
+                </select>
+            </div>
+
+            <!-- انتخاب گیرنده اعلان -->
+<div class="form-group">
+    <label for="notificationTarget">مخاطب اطلاعیه</label>
+
+    <select id="notificationTarget">
+        <option value="all">همه کاربران</option>
+        <option value="user">یک دانشجوی مشخص</option>
+    </select>
+</div>
+
+<div class="form-group" id="notificationUserGroup" hidden>
+    <label for="notificationUser">انتخاب دانشجو</label>
+
+    <select id="notificationUser">
+        <option value="">در حال دریافت فهرست کاربران...</option>
+    </select>
+</div>
+
+            <button type="submit" class="btn-primary">
+                ارسال اطلاعیه برای همه کاربران
+            </button>
+
+            <p id="notificationFormMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+        <!-- سلف‌یار -->
+        <section class="admin-section" id="section-cafeteria">
+            <div class="admin-panel">
+                <div class="panel-heading">
+                    <h3>مدیریت سلف‌یار</h3>
+                    <span>نظرسنجی و برنامه غذایی</span>
+                </div>
+
+                <div class="section-placeholder">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>مدیریت سلف‌یار</h3>
+                    <p>مدیریت نظرسنجی‌های غذا در این بخش قرار می‌گیرد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- گزارش‌ها -->
+        <section class="admin-section" id="section-reports">
+            <div class="admin-panel">
+                <div class="panel-heading">
+                    <h3>گزارش‌ها</h3>
+                    <span>بررسی گزارش‌های کاربران</span>
+                </div>
+
+                <div class="section-placeholder">
+                    <i class="fa-solid fa-flag"></i>
+                    <h3>گزارش‌های کاربران</h3>
+                    <p>این بخش در مراحل بعد تکمیل می‌شود.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- تنظیمات -->
+        <section class="admin-section" id="section-settings">
+            <div class="admin-panel">
+                <div class="panel-heading">
+                    <h3>تنظیمات</h3>
+                    <span>تنظیمات عمومی پنل مدیریت</span>
+                </div>
+
+                <div class="section-placeholder">
+                    <i class="fa-solid fa-gear"></i>
+                    <h3>تنظیمات سایت</h3>
+                    <p>تنظیمات عمومی محفل در این قسمت قرار می‌گیرد.</p>
+                </div>
+            </div>
+        </section>
+
+
+
+
+<!-- پنجره ویرایش کاربر -->
+<div class="admin-modal" id="editUserModal" hidden>
+    <div class="admin-modal-content">
+        <div class="admin-modal-header">
+            <h3>ویرایش اطلاعات کاربر</h3>
+            <button type="button" id="closeEditUserModal">×</button>
+        </div>
+
+        <form id="editUserForm">
+            <input type="hidden" id="editUserId">
+
+            <div class="form-group">
+                <label for="editUserName">نام و نام خانوادگی</label>
+                <input type="text" id="editUserName" required minlength="3" maxlength="150">
+            </div>
+
+            <div class="form-group">
+                <label for="editUserUniversity">دانشگاه</label>
+                <input type="text" id="editUserUniversity" maxlength="150">
+            </div>
+
+            <div class="form-group">
+                <label for="editUserCampus">پردیس</label>
+                <input type="text" id="editUserCampus" maxlength="150">
+            </div>
+
+            <div class="form-group">
+                <label for="editUserMajor">رشته تحصیلی</label>
+                <input type="text" id="editUserMajor" maxlength="150">
+            </div>
+
+            <div class="form-group">
+                <label for="editUserEntranceYear">سال ورود</label>
+                <input type="number" id="editUserEntranceYear" min="1300" max="1500">
+            </div>
+
+            <button type="submit" class="btn-primary" id="saveUserChanges">
+                ذخیره تغییرات
+            </button>
+            <p id="editUserMessage"></p>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+<!-- پنجره تغییر نقش کاربر -->
+<div class="admin-modal" id="changeRoleModal" hidden>
+    <div class="admin-modal-content">
+        <div class="admin-modal-header">
+            <h3>تغییر نقش کاربر</h3>
+            <button type="button" id="closeChangeRoleModal">×</button>
+        </div>
+
+        <form id="changeRoleForm">
+            <input type="hidden" id="changeRoleUserId">
+
+            <div class="form-group">
+                <label for="changeRoleUserName">کاربر انتخاب‌شده</label>
+                <input type="text" id="changeRoleUserName" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="changeRoleSelect">نقش جدید</label>
+                <select id="changeRoleSelect" required>
+                    <option value="student">دانشجو</option>
+                    <option value="moderator">ناظر</option>
+                    <option value="admin">مدیر</option>
+                    <option value="super_admin">مدیر ارشد</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary" id="saveUserRole">
+                ذخیره نقش جدید
+            </button>
+
+            <p id="changeRoleMessage"></p>
+        </form>
+    </div>
+</div>
+
+
+    </main>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامه‌ریزی دانشجویی | محفل انصاری</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2457a6;
+    --dark: #193e7b;
+    --light: #edf4ff;
+    --bg: #f7f9fc;
+    --text: #263449;
+    --muted: #78869a;
+    --border: #e5eaf1;
+    --white: #fff;
+}
+
+body {
+    font-family: "Vazirmatn", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* Header */
+
+.header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo i {
+    margin-left: 8px;
+}
+
+.header-link {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.header-link:hover {
+    color: var(--primary);
+}
+
+/* Hero */
+
+.hero {
+    background: var(--light);
+    padding: 45px 0;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Main */
+
+.main {
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+.date-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.date-card i {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+.date-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.date-card strong {
+    font-size: 14px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--light);
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card h3 {
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+/* Planner */
+
+.planner-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 21px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Form */
+
+.task-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.task-form input,
+.task-form select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+.task-form input:focus,
+.task-form select:focus {
+    border-color: var(--primary);
+}
+
+.add-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+.add-btn:hover {
+    background: var(--dark);
+}
+
+/* Progress */
+
+.progress-section {
+    background: var(--light);
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #dce7f8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+/* Tasks */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.task-item:hover {
+    border-color: #b9cbea;
+}
+
+.task-check {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.task-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.task-item.completed h4 {
+    text-decoration: line-through;
+    color: #9aa5b3;
+}
+
+.priority {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.high {
+    color: #c33b4d;
+    background: #fff0f1;
+}
+
+.medium {
+    color: #a56a13;
+    background: #fff5e5;
+}
+
+.low {
+    color: #26804c;
+    background: #eaf8ef;
+}
+
+.delete-btn {
+    border: none;
+    background: transparent;
+    color: #d45b68;
+    font-size: 15px;
+    padding: 5px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Footer */
+
+.footer {
+    background: #193e7b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .task-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .task-form input:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .add-btn {
+        min-height: 43px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form input:first-child {
+        grid-column: auto;
+    }
+
+    .planner-box {
+        padding: 17px;
+    }
+
+    .task-item {
+        gap: 8px;
+        padding: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="../index.html" class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            محفل انصاری
+        </a>
+
+        <a href="../index.html" class="header-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت به صفحه اصلی
+        </a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>برنامه‌ریزی <span>دانشجویی</span></h1>
+        <p>با برنامه‌ریزی درست، مسیر موفقیت تحصیلی خودت را بساز.</p>
+    </div>
+</section>
+
+<main class="container main">
+
+    <div class="date-card">
+        <i class="fa-regular fa-calendar-days"></i>
+        <div>
+            <span>تاریخ امروز</span>
+            <strong id="todayDate">در حال بارگذاری...</strong>
+        </div>
+    </div>
+
+    <!-- آمار برنامه ها -->
+
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+            <span>کل برنامه‌ها</span>
+            <h3 id="totalTasks">۰</h3>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span>برنامه‌های انجام‌شده</span>
+            <h3 id="completedTasks">۰</h3>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <span>برنامه‌های باقی‌مانده</span>
+            <h3 id="remainingTasks">۰</h3>
+        </div>
+
+    </section>
+
+
+    <!-- فرم برنامه ریزی -->
+
+    <section class="planner-box">
+
+        <div class="section-title">
+            <h2>برنامه امروز من</h2>
+            <p>فعالیت‌های درسی و شخصی خودت را ثبت کن.</p>
+        </div>
+
+        <form class="task-form" id="taskForm">
+
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="مثلاً مطالعه روان‌شناسی تربیتی..."
+                maxlength="100"
+                required
+            >
+
+            <input
+                type="time"
+                id="taskTime"
+                required
+            >
+
+            <select id="taskPriority">
+                <option value="high">اولویت زیاد</option>
+                <option value="medium" selected>اولویت متوسط</option>
+                <option value="low">اولویت کم</option>
+            </select>
+
+            <button type="submit" class="add-btn">
+                <i class="fa-solid fa-plus"></i>
+                افزودن
+            </button>
+
+        </form>
+
+
+        <!-- میزان پیشرفت -->
+
+        <div class="progress-section">
+
+            <div class="progress-info">
+                <span>میزان پیشرفت امروز</span>
+                <span id="progressPercent">۰٪</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+        </div>
+
+
+        <!-- لیست برنامه ها -->
+
+        <div class="section-title">
+            <h2>فهرست فعالیت‌ها</h2>
+        </div>
+
+        <div class="task-list" id="taskList">
+
+            <div class="empty-message" id="emptyMessage">
+                هنوز برنامه‌ای ثبت نکرده‌ای.
+                اولین برنامه امروزت را اضافه کن!
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © محفل انصاری | همراه دانشجومعلمان در مسیر موفقیت
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const todayDate = document.getElementById("todayDate");
+    const taskForm = document.getElementById("taskForm");
+    const taskTitle = document.getElementById("taskTitle");
+    const taskTime = document.getElementById("taskTime");
+    const taskPriority = document.getElementById("taskPriority");
+    const taskList = document.getElementById("taskList");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    const totalTasks = document.getElementById("totalTasks");
+    const completedTasks = document.getElementById("completedTasks");
+    const remainingTasks = document.getElementById("remainingTasks");
+
+    const progressPercent = document.getElementById("progressPercent");
+    const progressBar = document.getElementById("progressBar");
+
+    const STORAGE_KEY = "mahfelStudentPlannerV1";
+
+    // تاریخ شمسی
+    todayDate.textContent = new Intl.DateTimeFormat("fa-IR", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }).format(new Date());
+
+
+    // دریافت برنامه‌های ذخیره شده
+    let tasks = [];
+
+    try {
+        const savedTasks = localStorage.getItem(STORAGE_KEY);
+        tasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+        if (!Array.isArray(tasks)) {
+            tasks = [];
+        }
+    } catch (error) {
+        tasks = [];
+    }
+
+
+    // ذخیره برنامه‌ها
+    function saveTasks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+
+    // تبدیل عدد به فارسی
+    function persianNumber(number) {
+        return new Intl.NumberFormat("fa-IR").format(number);
+    }
+
+
+    // نمایش برنامه‌ها
+    function renderTasks() {
+
+        taskList.innerHTML = "";
+
+        const completed = tasks.filter(task => task.completed).length;
+        const remaining = tasks.length - completed;
+
+        totalTasks.textContent = persianNumber(tasks.length);
+        completedTasks.textContent = persianNumber(completed);
+        remainingTasks.textContent = persianNumber(remaining);
+
+        const percent = tasks.length
+            ? Math.round((completed / tasks.length) * 100)
+            : 0;
+
+        progressPercent.textContent = persianNumber(percent) + "٪";
+        progressBar.style.width = percent + "%";
+
+        emptyMessage.style.display = tasks.length ? "none" : "block";
+
+        // مرتب‌سازی بر اساس ساعت
+        const sortedTasks = [...tasks].sort((a, b) => {
+            return a.time.localeCompare(b.time);
+        });
+
+        sortedTasks.forEach(task => {
+
+            const item = document.createElement("div");
+            item.className = "task-item";
+
+            if (task.completed) {
+                item.classList.add("completed");
+            }
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "task-check";
+            checkbox.checked = task.completed;
+            checkbox.setAttribute("aria-label", "تغییر وضعیت برنامه");
+
+            checkbox.addEventListener("change", function () {
+                task.completed = checkbox.checked;
+                saveTasks();
+                renderTasks();
+            });
+
+            const info = document.createElement("div");
+            info.className = "task-info";
+
+            const title = document.createElement("h4");
+            title.textContent = task.title;
+
+            const time = document.createElement("small");
+            time.textContent = "ساعت " + task.time;
+
+            info.appendChild(title);
+            info.appendChild(time);
+
+            const priority = document.createElement("span");
+            priority.className = "priority " + task.priority;
+
+            const priorityNames = {
+                high: "زیاد",
+                medium: "متوسط",
+                low: "کم"
+            };
+
+            priority.textContent = "اولویت " + priorityNames[task.priority];
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.className = "delete-btn";
+            deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+            deleteBtn.setAttribute("aria-label", "حذف برنامه");
+
+            deleteBtn.addEventListener("click", function () {
+                tasks = tasks.filter(item => item.id !== task.id);
+                saveTasks();
+                renderTasks();
+            });
+
+            item.appendChild(checkbox);
+            item.appendChild(info);
+            item.appendChild(priority);
+            item.appendChild(deleteBtn);
+
+            taskList.appendChild(item);
+        });
+    }
+
+
+    // افزودن برنامه جدید
+    taskForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const title = taskTitle.value.trim();
+        const time = taskTime.value;
+        const priority = taskPriority.value;
+
+        if (!title || !time) {
+            return;
+        }
+
+        const newTask = {
+            id: Date.now().toString(),
+            title: title,
+            time: time,
+            priority: priority,
+            completed: false
+        };
+
+        tasks.push(newTask);
+
+        saveTasks();
+        renderTasks();
+
+        taskForm.reset();
+        taskPriority.value = "medium";
+        taskTitle.focus();
+
+    });
+
+
+    // نمایش اولیه
+    renderTasks();
+
+});
+</script>
+
+</body>
+</html>

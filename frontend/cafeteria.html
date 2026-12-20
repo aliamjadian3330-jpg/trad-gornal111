@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سلف‌یار | محفل انصاری</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2457a6;
+    --dark: #193e7b;
+    --light: #edf4ff;
+    --background: #f7f9fc;
+    --text: #263449;
+    --muted: #78869a;
+    --border: #e5eaf1;
+    --white: #fff;
+    --green: #238653;
+}
+
+body {
+    font-family: "Vazirmatn", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* Header */
+
+.header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo i {
+    margin-left: 8px;
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+/* Hero */
+
+.hero {
+    background: var(--light);
+    padding: 48px 0;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 25px;
+    background: white;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    border: 1px solid var(--border);
+}
+
+/* Main */
+
+.main {
+    padding-top: 40px;
+    padding-bottom: 65px;
+}
+
+.date-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.date-box i {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+.date-box span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.date-box strong {
+    font-size: 14px;
+}
+
+/* Heading */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Menu */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.food-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #193e7b10;
+}
+
+.food-visual {
+    height: 155px;
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    color: var(--primary);
+    font-size: 60px;
+}
+
+.food-content {
+    padding: 20px;
+}
+
+.food-content h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.food-content p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.food-tag {
+    display: inline-block;
+    background: #eaf8ef;
+    color: var(--green);
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 3px 10px;
+    margin-top: 12px;
+}
+
+/* Poll */
+
+.poll-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.poll-title {
+    margin-bottom: 20px;
+}
+
+.poll-title h2 {
+    font-size: 21px;
+}
+
+.poll-title p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.food-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.food-option {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 15px 10px;
+    border-radius: 10px;
+    color: var(--text);
+    text-align: center;
+    transition: .2s;
+}
+
+.food-option i {
+    display: block;
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.food-option span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.food-option:hover,
+.food-option.selected {
+    background: var(--light);
+    border-color: var(--primary);
+}
+
+.vote-btn {
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.vote-btn:hover {
+    background: var(--dark);
+}
+
+.vote-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Results */
+
+.results {
+    display: none;
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+}
+
+.results.show {
+    display: block;
+}
+
+.results h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.result-item {
+    margin-bottom: 17px;
+}
+
+.result-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.result-track {
+    background: #edf1f7;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.result-fill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+.vote-message {
+    display: none;
+    margin-top: 15px;
+    background: #eaf8ef;
+    color: var(--green);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.vote-message.show {
+    display: block;
+}
+
+/* Footer */
+
+.footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .food-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 32px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .poll-box {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header class="header">
+    <div class="container header-content">
+
+        <a href="../index.html" class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            محفل انصاری
+        </a>
+
+        <a href="../index.html" class="back-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت به صفحه اصلی
+        </a>
+
+    </div>
+</header>
+
+
+<!-- Hero -->
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div>
+            <h1>سلف‌یار <span>محفل انصاری</span></h1>
+            <p>
+                منوی غذای دانشگاه را ببین، غذای مورد علاقه‌ات را انتخاب کن
+                و در نظرسنجی دانشجویی شرکت کن.
+            </p>
+        </div>
+
+        <div class="hero-icon">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+
+    </div>
+</section>
+
+
+<main class="container main">
+
+    <!-- Date -->
+
+    <div class="date-box">
+        <i class="fa-regular fa-calendar-days"></i>
+        <div>
+            <span>منوی غذایی امروز</span>
+            <strong id="todayDate">در حال بارگذاری...</strong>
+        </div>
+    </div>
+
+
+    <!-- Menu -->
+
+    <section>
+
+        <div class="section-heading">
+            <h2>منوی غذایی امروز</h2>
+            <p>غذاهای پیشنهادی سلف دانشگاه</p>
+        </div>
+
+        <div class="menu-grid">
+
+            <article class="food-card">
+                <div class="food-visual">
+                    <i class="fa-solid fa-bowl-rice"></i>
+                </div>
+
+                <div class="food-content">
+                    <h3>زرشک‌پلو با مرغ</h3>
+                    <p>برنج ایرانی همراه مرغ و زرشک</p>
+                    <span class="food-tag">غذای امروز</span>
+                </div>
+            </article>
+
+
+            <article class="food-card">
+                <div class="food-visual">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+
+                <div class="food-content">
+                    <h3>قورمه‌سبزی</h3>
+                    <p>خورشت سنتی همراه برنج</p>
+                    <span class="food-tag">غذای امروز</span>
+                </div>
+            </article>
+
+
+            <article class="food-card">
+                <div class="food-visual">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="food-content">
+                    <h3>ماکارونی</h3>
+                    <p>ماکارونی با سس مخصوص</p>
+                    <span class="food-tag">غذای امروز</span>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Poll -->
+
+    <section class="poll-box">
+
+        <div class="poll-title">
+            <h2>نظرسنجی غذای محبوب دانشجویان</h2>
+            <p>
+                به نظر تو کدام غذا برای وعده امروز انتخاب بهتری است؟
+            </p>
+        </div>
+
+
+        <div class="food-options">
+
+            <button type="button" class="food-option" data-food="zereshk">
+                <i class="fa-solid fa-bowl-rice"></i>
+                <span>زرشک‌پلو با مرغ</span>
+            </button>
+
+            <button type="button" class="food-option" data-food="ghormeh">
+                <i class="fa-solid fa-bowl-food"></i>
+                <span>قورمه‌سبزی</span>
+            </button>
+
+            <button type="button" class="food-option" data-food="macaroni">
+                <i class="fa-solid fa-utensils"></i>
+                <span>ماکارونی</span>
+            </button>
+
+        </div>
+
+
+        <button type="button" class="vote-btn" id="voteBtn" disabled>
+            <i class="fa-solid fa-check"></i>
+            ثبت رأی من
+        </button>
+
+
+        <div class="vote-message" id="voteMessage"></div>
+
+
+        <!-- Results -->
+
+        <div class="results" id="results">
+
+            <h3>نتیجه نظرسنجی</h3>
+
+            <div class="result-item">
+                <div class="result-info">
+                    <span>زرشک‌پلو با مرغ</span>
+                    <strong id="zereshkPercent">۰٪</strong>
+                </div>
+
+                <div class="result-track">
+                    <div class="result-fill" id="zereshkBar"></div>
+                </div>
+            </div>
+
+
+            <div class="result-item">
+                <div class="result-info">
+                    <span>قورمه‌سبزی</span>
+                    <strong id="ghormehPercent">۰٪</strong>
+                </div>
+
+                <div class="result-track">
+                    <div class="result-fill" id="ghormehBar"></div>
+                </div>
+            </div>
+
+
+            <div class="result-item">
+                <div class="result-info">
+                    <span>ماکارونی</span>
+                    <strong id="macaroniPercent">۰٪</strong>
+                </div>
+
+                <div class="result-track">
+                    <div class="result-fill" id="macaroniBar"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    © محفل انصاری | همراه دانشجومعلمان
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const STORAGE_KEY = "mahfelCafeteriaPollV1";
+
+    const foods = {
+        zereshk: "زرشک‌پلو با مرغ",
+        ghormeh: "قورمه‌سبزی",
+        macaroni: "ماکارونی"
+    };
+
+    const todayDate = document.getElementById("todayDate");
+    const options = document.querySelectorAll(".food-option");
+    const voteBtn = document.getElementById("voteBtn");
+    const voteMessage = document.getElementById("voteMessage");
+    const results = document.getElementById("results");
+
+    let selectedFood = null;
+    let pollData = {
+        votes: {
+            zereshk: 0,
+            ghormeh: 0,
+            macaroni: 0
+        },
+        myVote: null
+    };
+
+    // تاریخ شمسی
+    todayDate.textContent = new Intl.DateTimeFormat("fa-IR", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }).format(new Date());
+
+    // دریافت اطلاعات ذخیره شده
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            if (
+                parsed &&
+                parsed.votes &&
+                Number.isFinite(parsed.votes.zereshk) &&
+                Number.isFinite(parsed.votes.ghormeh) &&
+                Number.isFinite(parsed.votes.macaroni) &&
+                [null, ...Object.keys(foods)].includes(parsed.myVote)
+            ) {
+                pollData = parsed;
+            }
+        }
+    } catch (error) {
+        console.warn("خطا در خواندن اطلاعات نظرسنجی");
+    }
+
+    function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(pollData));
+    }
+
+    function persianNumber(number) {
+        return new Intl.NumberFormat("fa-IR").format(number);
+    }
+
+    // انتخاب غذا
+    options.forEach(function (option) {
+
+        option.addEventListener("click", function () {
+
+            selectedFood = option.dataset.food;
+
+            options.forEach(function (item) {
+                item.classList.remove("selected");
+            });
+
+            option.classList.add("selected");
+
+            voteBtn.disabled = false;
+        });
+
+    });
+
+
+    // نمایش نتایج
+    function renderResults() {
+
+        const total =
+            pollData.votes.zereshk +
+            pollData.votes.ghormeh +
+            pollData.votes.macaroni;
+
+        Object.keys(foods).forEach(function (food) {
+
+            const count = pollData.votes[food];
+
+            const percent = total
+                ? Math.round((count / total) * 100)
+                : 0;
+
+            document.getElementById(food + "Percent").textContent =
+                persianNumber(percent) + "٪";
+
+            document.getElementById(food + "Bar").style.width =
+                percent + "%";
+
+        });
+
+    }
+
+
+    // ثبت رأی
+    voteBtn.addEventListener("click", function () {
+
+        if (!selectedFood) return;
+
+        // اگر قبلاً رأی داده، رأی قبلی کم شود
+        if (pollData.myVote) {
+            pollData.votes[pollData.myVote] = Math.max(
+                0,
+                pollData.votes[pollData.myVote] - 1
+            );
+        }
+
+        pollData.votes[selectedFood]++;
+
+        pollData.myVote = selectedFood;
+
+        saveData();
+        renderResults();
+
+        voteMessage.textContent =
+            "رأی شما برای «" + foods[selectedFood] + "» ثبت شد.";
+
+        voteMessage.classList.add("show");
+        results.classList.add("show");
+
+        voteBtn.textContent = "تغییر رأی من";
+
+    });
+
+
+    // اگر قبلاً رأی داده شده باشد
+    if (pollData.myVote) {
+
+        selectedFood = pollData.myVote;
+
+        options.forEach(function (option) {
+            if (option.dataset.food === selectedFood) {
+                option.classList.add("selected");
+            }
+        });
+
+        voteBtn.disabled = false;
+        voteBtn.textContent = "تغییر رأی من";
+
+        voteMessage.textContent =
+            "رأی قبلی شما: " + foods[selectedFood];
+
+        voteMessage.classList.add("show");
+        results.classList.add("show");
+
+    }
+
+    renderResults();
+
+});
+</script>
+
+</body>
+</html>

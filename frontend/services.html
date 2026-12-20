@@ -1,0 +1,1177 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات دانشجویی | محفل انصاری</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --bg: #f5f7fb;
+    --white: #fff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --red: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1050px, 92%);
+    margin: auto;
+}
+
+/* Header */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.header-inner {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #eaf1ff;
+    color: var(--blue);
+    font-size: 23px;
+}
+
+.back-link {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Hero */
+
+.hero {
+    padding: 48px 0 30px;
+}
+
+.hero-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 35px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 650px;
+}
+
+/* Services */
+
+.section-heading {
+    margin: 15px 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.service-item {
+    margin-bottom: 14px;
+}
+
+.service-toggle {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 17px;
+    padding: 19px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    color: var(--text);
+    text-align: right;
+    transition: .25s;
+}
+
+.service-toggle:hover,
+.service-toggle.active {
+    border-color: var(--blue);
+    background: #f8faff;
+    color: var(--blue);
+}
+
+.service-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.service-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #eff6ff;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.service-description {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    display: block;
+}
+
+.service-arrow {
+    font-size: 22px;
+    transition: transform .3s;
+}
+
+.service-toggle.active .service-arrow {
+    transform: rotate(180deg);
+}
+
+.service-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .4s ease, opacity .3s ease;
+}
+
+.service-panel.active {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.service-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.service-content {
+    margin-top: 12px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: white;
+}
+
+/* Forms */
+
+.form-title {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.form-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+    color: var(--text);
+    transition: .2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.primary-btn {
+    border: 0;
+    background: var(--blue);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: var(--blue-dark);
+}
+
+.form-actions {
+    margin-top: 18px;
+}
+
+/* Listings */
+
+.listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 13px;
+}
+
+.listing-header h3 {
+    font-size: 15px;
+}
+
+.listing-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.search-box {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    padding: 12px 14px;
+    border-radius: 11px;
+    outline: none;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.listing-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+    background: white;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.card-top h4 {
+    font-size: 14px;
+}
+
+.card-tag {
+    font-size: 10px;
+    background: #eff6ff;
+    color: var(--blue);
+    padding: 4px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.card-details {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.card-description {
+    font-size: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    overflow-wrap: anywhere;
+}
+
+.delete-btn {
+    border: 1px solid #fecaca;
+    color: var(--red);
+    background: #fff7f7;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 10px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 55px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    background: white;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Toast */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 50%;
+    transform: translate(50%, 20px);
+    background: #1e293b;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(50%, 0);
+}
+
+@media (max-width: 650px) {
+    .hero {
+        padding-top: 25px;
+    }
+
+    .hero-box {
+        padding: 23px;
+    }
+
+    .form-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .service-content {
+        padding: 17px;
+    }
+
+    .service-toggle {
+        padding: 14px;
+    }
+
+    .service-title {
+        font-size: 13px;
+    }
+
+    .header-inner {
+        min-height: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">م</span>
+            <span>محفل انصاری</span>
+        </a>
+        <a href="../index.html" class="back-link">بازگشت به صفحه اصلی ←</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-box">
+            <span class="hero-label">خدمات جامعه دانشجویی</span>
+            <h1>خدمات دانشجویی</h1>
+            <p>
+                اینجا می‌توانی وسایل و کتاب‌های خودت را به اشتراک بگذاری،
+                وسایل گمشده را پیدا کنی و برای مسیرهای دانشگاه هم‌سفر پیدا کنی.
+                محفل انصاری برای ارتباط بهتر دانشجویان در کنار توست.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>خدمات محفل</h2>
+            <p>برای مشاهده هر خدمت، روی عنوان آن کلیک کن.</p>
+        </div>
+
+        <!-- MARKETPLACE -->
+
+        <div class="service-item">
+
+            <button class="service-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="marketPanel"
+                onclick="toggleService('marketPanel', this)">
+
+                <span class="service-title">
+                    <span class="service-icon">🛍️</span>
+                    <span>
+                        بازارچه دانشجویی
+                        <span class="service-description">
+                            خرید و فروش کتاب و وسایل دانشجویی
+                        </span>
+                    </span>
+                </span>
+
+                <span class="service-arrow">⌄</span>
+            </button>
+
+            <div class="service-panel" id="marketPanel">
+                <div class="service-panel-inner">
+                    <div class="service-content">
+
+                        <h3 class="form-title">ثبت آگهی جدید</h3>
+                        <p class="form-subtitle">
+                            وسیله یا کتابی که قصد فروش یا واگذاری آن را داری معرفی کن.
+                        </p>
+
+                        <form id="marketForm">
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>عنوان کالا یا کتاب</label>
+                                    <input name="title" required
+                                        placeholder="مثلاً کتاب روان‌شناسی تربیتی">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>قیمت (تومان)</label>
+                                    <input name="price" type="number" min="0"
+                                        placeholder="مثلاً 250000">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>دسته‌بندی</label>
+                                    <select name="category" required>
+                                        <option value="">انتخاب دسته‌بندی</option>
+                                        <option>کتاب و جزوه</option>
+                                        <option>لوازم تحریر</option>
+                                        <option>وسایل دیجیتال</option>
+                                        <option>لوازم شخصی</option>
+                                        <option>سایر وسایل</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>راه ارتباطی</label>
+                                    <input name="contact" required
+                                        placeholder="ایمیل یا شماره تماس">
+                                </div>
+
+                                <div class="form-group full">
+                                    <label>توضیحات</label>
+                                    <textarea name="description"
+                                        placeholder="وضعیت کالا، مشخصات و توضیحات بیشتر..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="primary-btn" type="submit">
+                                    ثبت آگهی در بازارچه
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="listing-header">
+                            <h3>آگهی‌های بازارچه</h3>
+                            <span class="listing-count" id="marketCount"></span>
+                        </div>
+
+                        <input class="search-box" id="marketSearch"
+                            placeholder="جست‌وجو در آگهی‌ها...">
+
+                        <div class="cards" id="marketListings"></div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LOST AND FOUND -->
+
+        <div class="service-item">
+
+            <button class="service-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="lostPanel"
+                onclick="toggleService('lostPanel', this)">
+
+                <span class="service-title">
+                    <span class="service-icon">🔎</span>
+                    <span>
+                        گمشده‌ها و پیداشده‌ها
+                        <span class="service-description">
+                            اعلام وسایل گمشده یا پیدا شده در دانشگاه
+                        </span>
+                    </span>
+                </span>
+
+                <span class="service-arrow">⌄</span>
+            </button>
+
+            <div class="service-panel" id="lostPanel">
+                <div class="service-panel-inner">
+                    <div class="service-content">
+
+                        <h3 class="form-title">ثبت گزارش وسیله</h3>
+                        <p class="form-subtitle">
+                            اگر وسیله‌ای گم کرده‌ای یا وسیله‌ای پیدا کرده‌ای،
+                            اطلاعات آن را ثبت کن.
+                        </p>
+
+                        <form id="lostForm">
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>نوع گزارش</label>
+                                    <select name="type" required>
+                                        <option value="">انتخاب نوع گزارش</option>
+                                        <option value="گمشده">وسیله گمشده</option>
+                                        <option value="پیدا شده">وسیله پیدا شده</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>نام وسیله</label>
+                                    <input name="title" required
+                                        placeholder="مثلاً کیف، کارت دانشجویی">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>محل گم شدن یا پیدا شدن</label>
+                                    <input name="location" required
+                                        placeholder="مثلاً کتابخانه دانشگاه">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>راه ارتباطی</label>
+                                    <input name="contact" required
+                                        placeholder="ایمیل یا شماره تماس">
+                                </div>
+
+                                <div class="form-group full">
+                                    <label>توضیحات بیشتر</label>
+                                    <textarea name="description"
+                                        placeholder="رنگ، مشخصات ظاهری، زمان و جزئیات وسیله..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="primary-btn" type="submit">
+                                    ثبت گزارش
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="listing-header">
+                            <h3>گزارش‌های ثبت‌شده</h3>
+                            <span class="listing-count" id="lostCount"></span>
+                        </div>
+
+                        <input class="search-box" id="lostSearch"
+                            placeholder="جست‌وجو در گزارش‌ها...">
+
+                        <div class="cards" id="lostListings"></div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIDE SHARING -->
+
+        <div class="service-item">
+
+            <button class="service-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="routePanel"
+                onclick="toggleService('routePanel', this)">
+
+                <span class="service-title">
+                    <span class="service-icon">🚗</span>
+                    <span>
+                        هم‌مسیر دانشجویی
+                        <span class="service-description">
+                            پیدا کردن هم‌سفر برای رفت‌وآمد به دانشگاه
+                        </span>
+                    </span>
+                </span>
+
+                <span class="service-arrow">⌄</span>
+            </button>
+
+            <div class="service-panel" id="routePanel">
+                <div class="service-panel-inner">
+                    <div class="service-content">
+
+                        <h3 class="form-title">ثبت مسیر جدید</h3>
+                        <p class="form-subtitle">
+                            مسیر رفت‌وآمدت را ثبت کن تا دانشجویان هم‌مسیر بتوانند
+                            با تو ارتباط بگیرند.
+                        </p>
+
+                        <form id="routeForm">
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>مبدأ</label>
+                                    <input name="origin" required
+                                        placeholder="مثلاً میدان آزادی">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>مقصد</label>
+                                    <input name="destination" required
+                                        placeholder="مثلاً دانشگاه">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>تاریخ حرکت</label>
+                                    <input name="date" type="date" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>ساعت حرکت</label>
+                                    <input name="time" type="time" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>وسیله نقلیه</label>
+                                    <select name="vehicle" required>
+                                        <option value="">انتخاب وسیله</option>
+                                        <option>خودرو شخصی</option>
+                                        <option>تاکسی</option>
+                                        <option>اتوبوس</option>
+                                        <option>مترو</option>
+                                        <option>سایر</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>راه ارتباطی</label>
+                                    <input name="contact" required
+                                        placeholder="ایمیل یا شماره تماس">
+                                </div>
+
+                                <div class="form-group full">
+                                    <label>توضیحات</label>
+                                    <textarea name="description"
+                                        placeholder="توضیحات تکمیلی درباره مسیر و شرایط همراهی..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="primary-btn" type="submit">
+                                    ثبت مسیر
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="listing-header">
+                            <h3>مسیرهای ثبت‌شده</h3>
+                            <span class="listing-count" id="routeCount"></span>
+                        </div>
+
+                        <input class="search-box" id="routeSearch"
+                            placeholder="جست‌وجو در مسیرها...">
+
+                        <div class="cards" id="routeListings"></div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        محفل انصاری | همراه دانشجومعلمان
+        <br>
+        <span>با هم، برای تجربه بهتر دوران دانشجویی</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ------------------------------
+   Slide / Accordion
+------------------------------ */
+
+function toggleService(panelId, button) {
+
+    const panel = document.getElementById(panelId);
+    const isOpen = panel.classList.contains('active');
+
+    document.querySelectorAll('.service-panel').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    document.querySelectorAll('.service-toggle').forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+        panel.classList.add('active');
+        button.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+    }
+}
+
+
+/* ------------------------------
+   Local storage
+------------------------------ */
+
+const STORAGE_KEY = 'mahfelStudentServicesV1';
+
+let servicesData = {
+    market: [],
+    lost: [],
+    route: []
+};
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (saved && typeof saved === 'object') {
+        servicesData.market = Array.isArray(saved.market) ? saved.market : [];
+        servicesData.lost = Array.isArray(saved.lost) ? saved.lost : [];
+        servicesData.route = Array.isArray(saved.route) ? saved.route : [];
+    }
+} catch (error) {
+    console.error('خطا در خواندن اطلاعات ذخیره‌شده:', error);
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(servicesData));
+    } catch (error) {
+        showToast('ذخیره اطلاعات انجام نشد.');
+    }
+}
+
+function createId() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+
+/* ------------------------------
+   Toast
+------------------------------ */
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
+}
+
+
+/* ------------------------------
+   Safe HTML
+------------------------------ */
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+
+/* ------------------------------
+   Forms
+------------------------------ */
+
+document.getElementById('marketForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form = new FormData(this);
+
+    servicesData.market.unshift({
+        id: createId(),
+        title: form.get('title').trim(),
+        price: form.get('price'),
+        category: form.get('category'),
+        contact: form.get('contact').trim(),
+        description: form.get('description').trim(),
+        createdAt: new Date().toISOString()
+    });
+
+    saveData();
+    this.reset();
+    renderAll();
+
+    showToast('آگهی با موفقیت ثبت شد.');
+});
+
+
+document.getElementById('lostForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form = new FormData(this);
+
+    servicesData.lost.unshift({
+        id: createId(),
+        type: form.get('type'),
+        title: form.get('title').trim(),
+        location: form.get('location').trim(),
+        contact: form.get('contact').trim(),
+        description: form.get('description').trim(),
+        createdAt: new Date().toISOString()
+    });
+
+    saveData();
+    this.reset();
+    renderAll();
+
+    showToast('گزارش با موفقیت ثبت شد.');
+});
+
+
+document.getElementById('routeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form = new FormData(this);
+
+    servicesData.route.unshift({
+        id: createId(),
+        origin: form.get('origin').trim(),
+        destination: form.get('destination').trim(),
+        date: form.get('date'),
+        time: form.get('time'),
+        vehicle: form.get('vehicle'),
+        contact: form.get('contact').trim(),
+        description: form.get('description').trim(),
+        createdAt: new Date().toISOString()
+    });
+
+    saveData();
+    this.reset();
+    renderAll();
+
+    showToast('مسیر با موفقیت ثبت شد.');
+});
+
+
+/* ------------------------------
+   Delete
+------------------------------ */
+
+function deleteListing(type, id) {
+
+    const confirmed = confirm('آیا از حذف این آگهی مطمئنی؟');
+
+    if (!confirmed) return;
+
+    servicesData[type] = servicesData[type].filter(item => item.id !== id);
+
+    saveData();
+    renderAll();
+
+    showToast('آگهی حذف شد.');
+}
+
+
+/* ------------------------------
+   Listing cards
+------------------------------ */
+
+function renderMarket() {
+
+    const search = document.getElementById('marketSearch').value.trim().toLowerCase();
+
+    const filtered = servicesData.market.filter(item =>
+        [item.title, item.category, item.description, item.contact]
+        .some(value => String(value || '').toLowerCase().includes(search))
+    );
+
+    document.getElementById('marketCount').textContent =
+        filtered.length + ' آگهی';
+
+    const container = document.getElementById('marketListings');
+
+    if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">هنوز آگهی‌ای ثبت نشده است.</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+        <article class="listing-card">
+            <div class="card-top">
+                <h4>${escapeHTML(item.title)}</h4>
+                <span class="card-tag">${escapeHTML(item.category)}</span>
+            </div>
+
+            <p class="card-details">
+                قیمت: ${item.price ? Number(item.price).toLocaleString('fa-IR') + ' تومان' : 'توافقی'}
+            </p>
+
+            <p class="card-details">ارتباط: ${escapeHTML(item.contact)}</p>
+
+            ${item.description ? `
+                <p class="card-description">${escapeHTML(item.description)}</p>
+            ` : ''}
+
+            <button class="delete-btn" onclick="deleteListing('market', '${item.id}')">
+                حذف آگهی
+            </button>
+        </article>
+    `).join('');
+}
+
+
+function renderLost() {
+
+    const search = document.getElementById('lostSearch').value.trim().toLowerCase();
+
+    const filtered = servicesData.lost.filter(item =>
+        [item.type, item.title, item.location, item.contact, item.description]
+        .some(value => String(value || '').toLowerCase().includes(search))
+    );
+
+    document.getElementById('lostCount').textContent =
+        filtered.length + ' گزارش';
+
+    const container = document.getElementById('lostListings');
+
+    if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">هنوز گزارشی ثبت نشده است.</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+        <article class="listing-card">
+            <div class="card-top">
+                <h4>${escapeHTML(item.title)}</h4>
+                <span class="card-tag">${escapeHTML(item.type)}</span>
+            </div>
+
+            <p class="card-details">محل: ${escapeHTML(item.location)}</p>
+            <p class="card-details">ارتباط: ${escapeHTML(item.contact)}</p>
+
+            ${item.description ? `
+                <p class="card-description">${escapeHTML(item.description)}</p>
+            ` : ''}
+
+            <button class="delete-btn" onclick="deleteListing('lost', '${item.id}')">
+                حذف گزارش
+            </button>
+        </article>
+    `).join('');
+}
+
+
+function renderRoute() {
+
+    const search = document.getElementById('routeSearch').value.trim().toLowerCase();
+
+    const filtered = servicesData.route.filter(item =>
+        [item.origin, item.destination, item.vehicle, item.contact, item.description]
+        .some(value => String(value || '').toLowerCase().includes(search))
+    );
+
+    document.getElementById('routeCount').textContent =
+        filtered.length + ' مسیر';
+
+    const container = document.getElementById('routeListings');
+
+    if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">هنوز مسیری ثبت نشده است.</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+        <article class="listing-card">
+            <div class="card-top">
+                <h4>${escapeHTML(item.origin)} ← ${escapeHTML(item.destination)}</h4>
+                <span class="card-tag">${escapeHTML(item.vehicle)}</span>
+            </div>
+
+            <p class="card-details">
+                تاریخ: ${escapeHTML(item.date)}
+            </p>
+
+            <p class="card-details">
+                ساعت: ${escapeHTML(item.time)}
+            </p>
+
+            <p class="card-details">
+                ارتباط: ${escapeHTML(item.contact)}
+            </p>
+
+            ${item.description ? `
+                <p class="card-description">${escapeHTML(item.description)}</p>
+            ` : ''}
+
+            <button class="delete-btn" onclick="deleteListing('route', '${item.id}')">
+                حذف مسیر
+            </button>
+        </article>
+    `).join('');
+}
+
+
+function renderAll() {
+    renderMarket();
+    renderLost();
+    renderRoute();
+}
+
+
+/* ------------------------------
+   Search
+------------------------------ */
+
+document.getElementById('marketSearch').addEventListener('input', renderMarket);
+document.getElementById('lostSearch').addEventListener('input', renderLost);
+document.getElementById('routeSearch').addEventListener('input', renderRoute);
+
+
+/* ------------------------------
+   Initial render
+------------------------------ */
+
+renderAll();
+
+</script>
+
+</body>
+</html>
